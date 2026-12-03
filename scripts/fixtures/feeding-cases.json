@@ -1,0 +1,2001 @@
+{
+  "source": "https://megakorm.ru/#calc",
+  "reviewedOn": "2026-10-14",
+  "cases": [
+    {
+      "id": "broiler-first-supported-day-1-1",
+      "profileId": "broiler",
+      "kind": "first-supported-day",
+      "researchOnly": false,
+      "input": {
+        "ageDays": 1,
+        "periodDays": 1,
+        "heads": 7
+      },
+      "selectedSourceRows": [
+        {
+          "day": 1,
+          "grams": 16
+        }
+      ],
+      "expected": {
+        "startDay": 1,
+        "endDay": 1,
+        "selectedDays": 1,
+        "gramsPerHead": 16,
+        "totalGrams": 112,
+        "totalKg": 0.112,
+        "phaseTotals": [
+          {
+            "feedId": "broiler-1",
+            "startDay": 1,
+            "endDay": 1,
+            "days": 1,
+            "gramsPerHead": 16,
+            "totalGrams": 112,
+            "kg": 0.112
+          }
+        ]
+      }
+    },
+    {
+      "id": "broiler-first-three-days-1-3",
+      "profileId": "broiler",
+      "kind": "first-three-days",
+      "researchOnly": false,
+      "input": {
+        "ageDays": 1,
+        "periodDays": 3,
+        "heads": 10
+      },
+      "selectedSourceRows": [
+        {
+          "day": 1,
+          "grams": 16
+        },
+        {
+          "day": 2,
+          "grams": 20
+        },
+        {
+          "day": 3,
+          "grams": 23
+        }
+      ],
+      "expected": {
+        "startDay": 1,
+        "endDay": 3,
+        "selectedDays": 3,
+        "gramsPerHead": 59,
+        "totalGrams": 590,
+        "totalKg": 0.59,
+        "phaseTotals": [
+          {
+            "feedId": "broiler-1",
+            "startDay": 1,
+            "endDay": 3,
+            "days": 3,
+            "gramsPerHead": 59,
+            "totalGrams": 590,
+            "kg": 0.59
+          }
+        ]
+      }
+    },
+    {
+      "id": "broiler-last-day-42-1",
+      "profileId": "broiler",
+      "kind": "last-day",
+      "researchOnly": false,
+      "input": {
+        "ageDays": 42,
+        "periodDays": 1,
+        "heads": 2
+      },
+      "selectedSourceRows": [
+        {
+          "day": 42,
+          "grams": 218
+        }
+      ],
+      "expected": {
+        "startDay": 42,
+        "endDay": 42,
+        "selectedDays": 1,
+        "gramsPerHead": 218,
+        "totalGrams": 436,
+        "totalKg": 0.436,
+        "phaseTotals": [
+          {
+            "feedId": "broiler-3",
+            "startDay": 42,
+            "endDay": 42,
+            "days": 1,
+            "gramsPerHead": 218,
+            "totalGrams": 436,
+            "kg": 0.436
+          }
+        ]
+      }
+    },
+    {
+      "id": "broiler-phase-boundary-14-2",
+      "profileId": "broiler",
+      "kind": "phase-boundary",
+      "researchOnly": false,
+      "input": {
+        "ageDays": 14,
+        "periodDays": 2,
+        "heads": 3
+      },
+      "selectedSourceRows": [
+        {
+          "day": 14,
+          "grams": 73
+        },
+        {
+          "day": 15,
+          "grams": 77
+        }
+      ],
+      "expected": {
+        "startDay": 14,
+        "endDay": 15,
+        "selectedDays": 2,
+        "gramsPerHead": 150,
+        "totalGrams": 450,
+        "totalKg": 0.45,
+        "phaseTotals": [
+          {
+            "feedId": "broiler-1",
+            "startDay": 14,
+            "endDay": 14,
+            "days": 1,
+            "gramsPerHead": 73,
+            "totalGrams": 219,
+            "kg": 0.219
+          },
+          {
+            "feedId": "broiler-2",
+            "startDay": 15,
+            "endDay": 15,
+            "days": 1,
+            "gramsPerHead": 77,
+            "totalGrams": 231,
+            "kg": 0.231
+          }
+        ]
+      }
+    },
+    {
+      "id": "broiler-phase-boundary-28-2",
+      "profileId": "broiler",
+      "kind": "phase-boundary",
+      "researchOnly": false,
+      "input": {
+        "ageDays": 28,
+        "periodDays": 2,
+        "heads": 3
+      },
+      "selectedSourceRows": [
+        {
+          "day": 28,
+          "grams": 156
+        },
+        {
+          "day": 29,
+          "grams": 161
+        }
+      ],
+      "expected": {
+        "startDay": 28,
+        "endDay": 29,
+        "selectedDays": 2,
+        "gramsPerHead": 317,
+        "totalGrams": 951,
+        "totalKg": 0.951,
+        "phaseTotals": [
+          {
+            "feedId": "broiler-2",
+            "startDay": 28,
+            "endDay": 28,
+            "days": 1,
+            "gramsPerHead": 156,
+            "totalGrams": 468,
+            "kg": 0.468
+          },
+          {
+            "feedId": "broiler-3",
+            "startDay": 29,
+            "endDay": 29,
+            "days": 1,
+            "gramsPerHead": 161,
+            "totalGrams": 483,
+            "kg": 0.483
+          }
+        ]
+      }
+    },
+    {
+      "id": "broiler-one-day-after-end",
+      "profileId": "broiler",
+      "kind": "validation",
+      "researchOnly": false,
+      "input": {
+        "ageDays": 42,
+        "periodDays": 2,
+        "heads": 1
+      },
+      "expectedError": "interval_out_of_range"
+    },
+    {
+      "id": "broiler-before-supported-start",
+      "profileId": "broiler",
+      "kind": "validation",
+      "researchOnly": false,
+      "input": {
+        "ageDays": 0,
+        "periodDays": 1,
+        "heads": 1
+      },
+      "expectedError": "age_below_minimum"
+    },
+    {
+      "id": "rabbit-first-supported-day-1-1",
+      "profileId": "rabbit",
+      "kind": "first-supported-day",
+      "researchOnly": false,
+      "input": {
+        "ageDays": 1,
+        "periodDays": 1,
+        "heads": 7
+      },
+      "selectedSourceRows": [
+        {
+          "day": 1,
+          "grams": 12
+        }
+      ],
+      "expected": {
+        "startDay": 1,
+        "endDay": 1,
+        "selectedDays": 1,
+        "gramsPerHead": 12,
+        "totalGrams": 84,
+        "totalKg": 0.084,
+        "phaseTotals": [
+          {
+            "feedId": "rabbit-1",
+            "startDay": 1,
+            "endDay": 1,
+            "days": 1,
+            "gramsPerHead": 12,
+            "totalGrams": 84,
+            "kg": 0.084
+          }
+        ]
+      }
+    },
+    {
+      "id": "rabbit-first-three-days-1-3",
+      "profileId": "rabbit",
+      "kind": "first-three-days",
+      "researchOnly": false,
+      "input": {
+        "ageDays": 1,
+        "periodDays": 3,
+        "heads": 10
+      },
+      "selectedSourceRows": [
+        {
+          "day": 1,
+          "grams": 12
+        },
+        {
+          "day": 2,
+          "grams": 14
+        },
+        {
+          "day": 3,
+          "grams": 17
+        }
+      ],
+      "expected": {
+        "startDay": 1,
+        "endDay": 3,
+        "selectedDays": 3,
+        "gramsPerHead": 43,
+        "totalGrams": 430,
+        "totalKg": 0.43,
+        "phaseTotals": [
+          {
+            "feedId": "rabbit-1",
+            "startDay": 1,
+            "endDay": 3,
+            "days": 3,
+            "gramsPerHead": 43,
+            "totalGrams": 430,
+            "kg": 0.43
+          }
+        ]
+      }
+    },
+    {
+      "id": "rabbit-last-day-90-1",
+      "profileId": "rabbit",
+      "kind": "last-day",
+      "researchOnly": false,
+      "input": {
+        "ageDays": 90,
+        "periodDays": 1,
+        "heads": 2
+      },
+      "selectedSourceRows": [
+        {
+          "day": 90,
+          "grams": 210
+        }
+      ],
+      "expected": {
+        "startDay": 90,
+        "endDay": 90,
+        "selectedDays": 1,
+        "gramsPerHead": 210,
+        "totalGrams": 420,
+        "totalKg": 0.42,
+        "phaseTotals": [
+          {
+            "feedId": "rabbit-1",
+            "startDay": 90,
+            "endDay": 90,
+            "days": 1,
+            "gramsPerHead": 210,
+            "totalGrams": 420,
+            "kg": 0.42
+          }
+        ]
+      }
+    },
+    {
+      "id": "rabbit-one-day-after-end",
+      "profileId": "rabbit",
+      "kind": "validation",
+      "researchOnly": false,
+      "input": {
+        "ageDays": 90,
+        "periodDays": 2,
+        "heads": 1
+      },
+      "expectedError": "interval_out_of_range"
+    },
+    {
+      "id": "rabbit-before-supported-start",
+      "profileId": "rabbit",
+      "kind": "validation",
+      "researchOnly": false,
+      "input": {
+        "ageDays": 0,
+        "periodDays": 1,
+        "heads": 1
+      },
+      "expectedError": "age_below_minimum"
+    },
+    {
+      "id": "pig-first-supported-day-9-1",
+      "profileId": "pig",
+      "kind": "first-supported-day",
+      "researchOnly": false,
+      "input": {
+        "ageDays": 9,
+        "periodDays": 1,
+        "heads": 7
+      },
+      "selectedSourceRows": [
+        {
+          "day": 9,
+          "grams": 410
+        }
+      ],
+      "expected": {
+        "startDay": 9,
+        "endDay": 9,
+        "selectedDays": 1,
+        "gramsPerHead": 410,
+        "totalGrams": 2870,
+        "totalKg": 2.87,
+        "phaseTotals": [
+          {
+            "feedId": "pig-1",
+            "startDay": 9,
+            "endDay": 9,
+            "days": 1,
+            "gramsPerHead": 410,
+            "totalGrams": 2870,
+            "kg": 2.87
+          }
+        ]
+      }
+    },
+    {
+      "id": "pig-first-three-days-9-3",
+      "profileId": "pig",
+      "kind": "first-three-days",
+      "researchOnly": false,
+      "input": {
+        "ageDays": 9,
+        "periodDays": 3,
+        "heads": 10
+      },
+      "selectedSourceRows": [
+        {
+          "day": 9,
+          "grams": 410
+        },
+        {
+          "day": 10,
+          "grams": 422
+        },
+        {
+          "day": 11,
+          "grams": 434
+        }
+      ],
+      "expected": {
+        "startDay": 9,
+        "endDay": 11,
+        "selectedDays": 3,
+        "gramsPerHead": 1266,
+        "totalGrams": 12660,
+        "totalKg": 12.66,
+        "phaseTotals": [
+          {
+            "feedId": "pig-1",
+            "startDay": 9,
+            "endDay": 11,
+            "days": 3,
+            "gramsPerHead": 1266,
+            "totalGrams": 12660,
+            "kg": 12.66
+          }
+        ]
+      }
+    },
+    {
+      "id": "pig-last-day-180-1",
+      "profileId": "pig",
+      "kind": "last-day",
+      "researchOnly": false,
+      "input": {
+        "ageDays": 180,
+        "periodDays": 1,
+        "heads": 2
+      },
+      "selectedSourceRows": [
+        {
+          "day": 180,
+          "grams": 2500
+        }
+      ],
+      "expected": {
+        "startDay": 180,
+        "endDay": 180,
+        "selectedDays": 1,
+        "gramsPerHead": 2500,
+        "totalGrams": 5000,
+        "totalKg": 5.0,
+        "phaseTotals": [
+          {
+            "feedId": "pig-4",
+            "startDay": 180,
+            "endDay": 180,
+            "days": 1,
+            "gramsPerHead": 2500,
+            "totalGrams": 5000,
+            "kg": 5.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "pig-phase-boundary-42-2",
+      "profileId": "pig",
+      "kind": "phase-boundary",
+      "researchOnly": false,
+      "input": {
+        "ageDays": 42,
+        "periodDays": 2,
+        "heads": 3
+      },
+      "selectedSourceRows": [
+        {
+          "day": 42,
+          "grams": 813
+        },
+        {
+          "day": 43,
+          "grams": 826
+        }
+      ],
+      "expected": {
+        "startDay": 42,
+        "endDay": 43,
+        "selectedDays": 2,
+        "gramsPerHead": 1639,
+        "totalGrams": 4917,
+        "totalKg": 4.917,
+        "phaseTotals": [
+          {
+            "feedId": "pig-1",
+            "startDay": 42,
+            "endDay": 42,
+            "days": 1,
+            "gramsPerHead": 813,
+            "totalGrams": 2439,
+            "kg": 2.439
+          },
+          {
+            "feedId": "pig-2",
+            "startDay": 43,
+            "endDay": 43,
+            "days": 1,
+            "gramsPerHead": 826,
+            "totalGrams": 2478,
+            "kg": 2.478
+          }
+        ]
+      }
+    },
+    {
+      "id": "pig-phase-boundary-60-2",
+      "profileId": "pig",
+      "kind": "phase-boundary",
+      "researchOnly": false,
+      "input": {
+        "ageDays": 60,
+        "periodDays": 2,
+        "heads": 3
+      },
+      "selectedSourceRows": [
+        {
+          "day": 60,
+          "grams": 1033
+        },
+        {
+          "day": 61,
+          "grams": 1046
+        }
+      ],
+      "expected": {
+        "startDay": 60,
+        "endDay": 61,
+        "selectedDays": 2,
+        "gramsPerHead": 2079,
+        "totalGrams": 6237,
+        "totalKg": 6.237,
+        "phaseTotals": [
+          {
+            "feedId": "pig-2",
+            "startDay": 60,
+            "endDay": 60,
+            "days": 1,
+            "gramsPerHead": 1033,
+            "totalGrams": 3099,
+            "kg": 3.099
+          },
+          {
+            "feedId": "pig-3",
+            "startDay": 61,
+            "endDay": 61,
+            "days": 1,
+            "gramsPerHead": 1046,
+            "totalGrams": 3138,
+            "kg": 3.138
+          }
+        ]
+      }
+    },
+    {
+      "id": "pig-phase-boundary-104-2",
+      "profileId": "pig",
+      "kind": "phase-boundary",
+      "researchOnly": false,
+      "input": {
+        "ageDays": 104,
+        "periodDays": 2,
+        "heads": 3
+      },
+      "selectedSourceRows": [
+        {
+          "day": 104,
+          "grams": 1571
+        },
+        {
+          "day": 105,
+          "grams": 1583
+        }
+      ],
+      "expected": {
+        "startDay": 104,
+        "endDay": 105,
+        "selectedDays": 2,
+        "gramsPerHead": 3154,
+        "totalGrams": 9462,
+        "totalKg": 9.462,
+        "phaseTotals": [
+          {
+            "feedId": "pig-3",
+            "startDay": 104,
+            "endDay": 104,
+            "days": 1,
+            "gramsPerHead": 1571,
+            "totalGrams": 4713,
+            "kg": 4.713
+          },
+          {
+            "feedId": "pig-4",
+            "startDay": 105,
+            "endDay": 105,
+            "days": 1,
+            "gramsPerHead": 1583,
+            "totalGrams": 4749,
+            "kg": 4.749
+          }
+        ]
+      }
+    },
+    {
+      "id": "pig-one-day-after-end",
+      "profileId": "pig",
+      "kind": "validation",
+      "researchOnly": false,
+      "input": {
+        "ageDays": 180,
+        "periodDays": 2,
+        "heads": 1
+      },
+      "expectedError": "interval_out_of_range"
+    },
+    {
+      "id": "pig-before-supported-start",
+      "profileId": "pig",
+      "kind": "validation",
+      "researchOnly": false,
+      "input": {
+        "ageDays": 8,
+        "periodDays": 1,
+        "heads": 1
+      },
+      "expectedError": "age_below_minimum"
+    },
+    {
+      "id": "hen-first-supported-day-1-1",
+      "profileId": "hen",
+      "kind": "first-supported-day",
+      "researchOnly": false,
+      "input": {
+        "ageDays": 1,
+        "periodDays": 1,
+        "heads": 7
+      },
+      "selectedSourceRows": [
+        {
+          "day": 1,
+          "grams": 3
+        }
+      ],
+      "expected": {
+        "startDay": 1,
+        "endDay": 1,
+        "selectedDays": 1,
+        "gramsPerHead": 3,
+        "totalGrams": 21,
+        "totalKg": 0.021,
+        "phaseTotals": [
+          {
+            "feedId": "hen-1",
+            "startDay": 1,
+            "endDay": 1,
+            "days": 1,
+            "gramsPerHead": 3,
+            "totalGrams": 21,
+            "kg": 0.021
+          }
+        ]
+      }
+    },
+    {
+      "id": "hen-first-three-days-1-3",
+      "profileId": "hen",
+      "kind": "first-three-days",
+      "researchOnly": false,
+      "input": {
+        "ageDays": 1,
+        "periodDays": 3,
+        "heads": 10
+      },
+      "selectedSourceRows": [
+        {
+          "day": 1,
+          "grams": 3
+        },
+        {
+          "day": 2,
+          "grams": 7
+        },
+        {
+          "day": 3,
+          "grams": 10
+        }
+      ],
+      "expected": {
+        "startDay": 1,
+        "endDay": 3,
+        "selectedDays": 3,
+        "gramsPerHead": 20,
+        "totalGrams": 200,
+        "totalKg": 0.2,
+        "phaseTotals": [
+          {
+            "feedId": "hen-1",
+            "startDay": 1,
+            "endDay": 3,
+            "days": 3,
+            "gramsPerHead": 20,
+            "totalGrams": 200,
+            "kg": 0.2
+          }
+        ]
+      }
+    },
+    {
+      "id": "hen-last-day-434-1",
+      "profileId": "hen",
+      "kind": "last-day",
+      "researchOnly": false,
+      "input": {
+        "ageDays": 434,
+        "periodDays": 1,
+        "heads": 2
+      },
+      "selectedSourceRows": [
+        {
+          "day": 434,
+          "grams": 157
+        }
+      ],
+      "expected": {
+        "startDay": 434,
+        "endDay": 434,
+        "selectedDays": 1,
+        "gramsPerHead": 157,
+        "totalGrams": 314,
+        "totalKg": 0.314,
+        "phaseTotals": [
+          {
+            "feedId": "hen-4",
+            "startDay": 434,
+            "endDay": 434,
+            "days": 1,
+            "gramsPerHead": 157,
+            "totalGrams": 314,
+            "kg": 0.314
+          }
+        ]
+      }
+    },
+    {
+      "id": "hen-phase-boundary-41-2",
+      "profileId": "hen",
+      "kind": "phase-boundary",
+      "researchOnly": false,
+      "input": {
+        "ageDays": 41,
+        "periodDays": 2,
+        "heads": 3
+      },
+      "selectedSourceRows": [
+        {
+          "day": 41,
+          "grams": 44
+        },
+        {
+          "day": 42,
+          "grams": 45
+        }
+      ],
+      "expected": {
+        "startDay": 41,
+        "endDay": 42,
+        "selectedDays": 2,
+        "gramsPerHead": 89,
+        "totalGrams": 267,
+        "totalKg": 0.267,
+        "phaseTotals": [
+          {
+            "feedId": "hen-1",
+            "startDay": 41,
+            "endDay": 41,
+            "days": 1,
+            "gramsPerHead": 44,
+            "totalGrams": 132,
+            "kg": 0.132
+          },
+          {
+            "feedId": "hen-2",
+            "startDay": 42,
+            "endDay": 42,
+            "days": 1,
+            "gramsPerHead": 45,
+            "totalGrams": 135,
+            "kg": 0.135
+          }
+        ]
+      }
+    },
+    {
+      "id": "hen-phase-boundary-139-2",
+      "profileId": "hen",
+      "kind": "phase-boundary",
+      "researchOnly": false,
+      "input": {
+        "ageDays": 139,
+        "periodDays": 2,
+        "heads": 3
+      },
+      "selectedSourceRows": [
+        {
+          "day": 139,
+          "grams": 102
+        },
+        {
+          "day": 140,
+          "grams": 103
+        }
+      ],
+      "expected": {
+        "startDay": 139,
+        "endDay": 140,
+        "selectedDays": 2,
+        "gramsPerHead": 205,
+        "totalGrams": 615,
+        "totalKg": 0.615,
+        "phaseTotals": [
+          {
+            "feedId": "hen-2",
+            "startDay": 139,
+            "endDay": 139,
+            "days": 1,
+            "gramsPerHead": 102,
+            "totalGrams": 306,
+            "kg": 0.306
+          },
+          {
+            "feedId": "hen-3",
+            "startDay": 140,
+            "endDay": 140,
+            "days": 1,
+            "gramsPerHead": 103,
+            "totalGrams": 309,
+            "kg": 0.309
+          }
+        ]
+      }
+    },
+    {
+      "id": "hen-phase-boundary-384-2",
+      "profileId": "hen",
+      "kind": "phase-boundary",
+      "researchOnly": false,
+      "input": {
+        "ageDays": 384,
+        "periodDays": 2,
+        "heads": 3
+      },
+      "selectedSourceRows": [
+        {
+          "day": 384,
+          "grams": 159
+        },
+        {
+          "day": 385,
+          "grams": 159
+        }
+      ],
+      "expected": {
+        "startDay": 384,
+        "endDay": 385,
+        "selectedDays": 2,
+        "gramsPerHead": 318,
+        "totalGrams": 954,
+        "totalKg": 0.954,
+        "phaseTotals": [
+          {
+            "feedId": "hen-3",
+            "startDay": 384,
+            "endDay": 384,
+            "days": 1,
+            "gramsPerHead": 159,
+            "totalGrams": 477,
+            "kg": 0.477
+          },
+          {
+            "feedId": "hen-4",
+            "startDay": 385,
+            "endDay": 385,
+            "days": 1,
+            "gramsPerHead": 159,
+            "totalGrams": 477,
+            "kg": 0.477
+          }
+        ]
+      }
+    },
+    {
+      "id": "hen-one-day-after-end",
+      "profileId": "hen",
+      "kind": "validation",
+      "researchOnly": false,
+      "input": {
+        "ageDays": 434,
+        "periodDays": 2,
+        "heads": 1
+      },
+      "expectedError": "interval_out_of_range"
+    },
+    {
+      "id": "hen-before-supported-start",
+      "profileId": "hen",
+      "kind": "validation",
+      "researchOnly": false,
+      "input": {
+        "ageDays": 0,
+        "periodDays": 1,
+        "heads": 1
+      },
+      "expectedError": "age_below_minimum"
+    },
+    {
+      "id": "quail_meat-first-supported-day-1-1",
+      "profileId": "quail_meat",
+      "kind": "first-supported-day",
+      "researchOnly": false,
+      "input": {
+        "ageDays": 1,
+        "periodDays": 1,
+        "heads": 7
+      },
+      "selectedSourceRows": [
+        {
+          "day": 1,
+          "grams": 7
+        }
+      ],
+      "expected": {
+        "startDay": 1,
+        "endDay": 1,
+        "selectedDays": 1,
+        "gramsPerHead": 7,
+        "totalGrams": 49,
+        "totalKg": 0.049,
+        "phaseTotals": [
+          {
+            "feedId": "quail_meat-1",
+            "startDay": 1,
+            "endDay": 1,
+            "days": 1,
+            "gramsPerHead": 7,
+            "totalGrams": 49,
+            "kg": 0.049
+          }
+        ]
+      }
+    },
+    {
+      "id": "quail_meat-first-three-days-1-3",
+      "profileId": "quail_meat",
+      "kind": "first-three-days",
+      "researchOnly": false,
+      "input": {
+        "ageDays": 1,
+        "periodDays": 3,
+        "heads": 10
+      },
+      "selectedSourceRows": [
+        {
+          "day": 1,
+          "grams": 7
+        },
+        {
+          "day": 2,
+          "grams": 9
+        },
+        {
+          "day": 3,
+          "grams": 11
+        }
+      ],
+      "expected": {
+        "startDay": 1,
+        "endDay": 3,
+        "selectedDays": 3,
+        "gramsPerHead": 27,
+        "totalGrams": 270,
+        "totalKg": 0.27,
+        "phaseTotals": [
+          {
+            "feedId": "quail_meat-1",
+            "startDay": 1,
+            "endDay": 3,
+            "days": 3,
+            "gramsPerHead": 27,
+            "totalGrams": 270,
+            "kg": 0.27
+          }
+        ]
+      }
+    },
+    {
+      "id": "quail_meat-last-day-42-1",
+      "profileId": "quail_meat",
+      "kind": "last-day",
+      "researchOnly": false,
+      "input": {
+        "ageDays": 42,
+        "periodDays": 1,
+        "heads": 2
+      },
+      "selectedSourceRows": [
+        {
+          "day": 42,
+          "grams": 36
+        }
+      ],
+      "expected": {
+        "startDay": 42,
+        "endDay": 42,
+        "selectedDays": 1,
+        "gramsPerHead": 36,
+        "totalGrams": 72,
+        "totalKg": 0.072,
+        "phaseTotals": [
+          {
+            "feedId": "quail_meat-2",
+            "startDay": 42,
+            "endDay": 42,
+            "days": 1,
+            "gramsPerHead": 36,
+            "totalGrams": 72,
+            "kg": 0.072
+          }
+        ]
+      }
+    },
+    {
+      "id": "quail_meat-phase-boundary-27-2",
+      "profileId": "quail_meat",
+      "kind": "phase-boundary",
+      "researchOnly": false,
+      "input": {
+        "ageDays": 27,
+        "periodDays": 2,
+        "heads": 3
+      },
+      "selectedSourceRows": [
+        {
+          "day": 27,
+          "grams": 34
+        },
+        {
+          "day": 28,
+          "grams": 36
+        }
+      ],
+      "expected": {
+        "startDay": 27,
+        "endDay": 28,
+        "selectedDays": 2,
+        "gramsPerHead": 70,
+        "totalGrams": 210,
+        "totalKg": 0.21,
+        "phaseTotals": [
+          {
+            "feedId": "quail_meat-1",
+            "startDay": 27,
+            "endDay": 27,
+            "days": 1,
+            "gramsPerHead": 34,
+            "totalGrams": 102,
+            "kg": 0.102
+          },
+          {
+            "feedId": "quail_meat-2",
+            "startDay": 28,
+            "endDay": 28,
+            "days": 1,
+            "gramsPerHead": 36,
+            "totalGrams": 108,
+            "kg": 0.108
+          }
+        ]
+      }
+    },
+    {
+      "id": "quail_meat-one-day-after-end",
+      "profileId": "quail_meat",
+      "kind": "validation",
+      "researchOnly": false,
+      "input": {
+        "ageDays": 42,
+        "periodDays": 2,
+        "heads": 1
+      },
+      "expectedError": "interval_out_of_range"
+    },
+    {
+      "id": "quail_meat-before-supported-start",
+      "profileId": "quail_meat",
+      "kind": "validation",
+      "researchOnly": false,
+      "input": {
+        "ageDays": 0,
+        "periodDays": 1,
+        "heads": 1
+      },
+      "expectedError": "age_below_minimum"
+    },
+    {
+      "id": "quail_egg-first-supported-day-1-1",
+      "profileId": "quail_egg",
+      "kind": "first-supported-day",
+      "researchOnly": false,
+      "input": {
+        "ageDays": 1,
+        "periodDays": 1,
+        "heads": 7
+      },
+      "selectedSourceRows": [
+        {
+          "day": 1,
+          "grams": 7
+        }
+      ],
+      "expected": {
+        "startDay": 1,
+        "endDay": 1,
+        "selectedDays": 1,
+        "gramsPerHead": 7,
+        "totalGrams": 49,
+        "totalKg": 0.049,
+        "phaseTotals": [
+          {
+            "feedId": "quail_egg-1",
+            "startDay": 1,
+            "endDay": 1,
+            "days": 1,
+            "gramsPerHead": 7,
+            "totalGrams": 49,
+            "kg": 0.049
+          }
+        ]
+      }
+    },
+    {
+      "id": "quail_egg-first-three-days-1-3",
+      "profileId": "quail_egg",
+      "kind": "first-three-days",
+      "researchOnly": false,
+      "input": {
+        "ageDays": 1,
+        "periodDays": 3,
+        "heads": 10
+      },
+      "selectedSourceRows": [
+        {
+          "day": 1,
+          "grams": 7
+        },
+        {
+          "day": 2,
+          "grams": 9
+        },
+        {
+          "day": 3,
+          "grams": 11
+        }
+      ],
+      "expected": {
+        "startDay": 1,
+        "endDay": 3,
+        "selectedDays": 3,
+        "gramsPerHead": 27,
+        "totalGrams": 270,
+        "totalKg": 0.27,
+        "phaseTotals": [
+          {
+            "feedId": "quail_egg-1",
+            "startDay": 1,
+            "endDay": 3,
+            "days": 3,
+            "gramsPerHead": 27,
+            "totalGrams": 270,
+            "kg": 0.27
+          }
+        ]
+      }
+    },
+    {
+      "id": "quail_egg-last-day-357-1",
+      "profileId": "quail_egg",
+      "kind": "last-day",
+      "researchOnly": false,
+      "input": {
+        "ageDays": 357,
+        "periodDays": 1,
+        "heads": 2
+      },
+      "selectedSourceRows": [
+        {
+          "day": 357,
+          "grams": 29
+        }
+      ],
+      "expected": {
+        "startDay": 357,
+        "endDay": 357,
+        "selectedDays": 1,
+        "gramsPerHead": 29,
+        "totalGrams": 58,
+        "totalKg": 0.058,
+        "phaseTotals": [
+          {
+            "feedId": "quail_egg-2",
+            "startDay": 357,
+            "endDay": 357,
+            "days": 1,
+            "gramsPerHead": 29,
+            "totalGrams": 58,
+            "kg": 0.058
+          }
+        ]
+      }
+    },
+    {
+      "id": "quail_egg-phase-boundary-27-2",
+      "profileId": "quail_egg",
+      "kind": "phase-boundary",
+      "researchOnly": false,
+      "input": {
+        "ageDays": 27,
+        "periodDays": 2,
+        "heads": 3
+      },
+      "selectedSourceRows": [
+        {
+          "day": 27,
+          "grams": 34
+        },
+        {
+          "day": 28,
+          "grams": 36
+        }
+      ],
+      "expected": {
+        "startDay": 27,
+        "endDay": 28,
+        "selectedDays": 2,
+        "gramsPerHead": 70,
+        "totalGrams": 210,
+        "totalKg": 0.21,
+        "phaseTotals": [
+          {
+            "feedId": "quail_egg-1",
+            "startDay": 27,
+            "endDay": 27,
+            "days": 1,
+            "gramsPerHead": 34,
+            "totalGrams": 102,
+            "kg": 0.102
+          },
+          {
+            "feedId": "quail_egg-2",
+            "startDay": 28,
+            "endDay": 28,
+            "days": 1,
+            "gramsPerHead": 36,
+            "totalGrams": 108,
+            "kg": 0.108
+          }
+        ]
+      }
+    },
+    {
+      "id": "quail_egg-one-day-after-end",
+      "profileId": "quail_egg",
+      "kind": "validation",
+      "researchOnly": false,
+      "input": {
+        "ageDays": 357,
+        "periodDays": 2,
+        "heads": 1
+      },
+      "expectedError": "interval_out_of_range"
+    },
+    {
+      "id": "quail_egg-before-supported-start",
+      "profileId": "quail_egg",
+      "kind": "validation",
+      "researchOnly": false,
+      "input": {
+        "ageDays": 0,
+        "periodDays": 1,
+        "heads": 1
+      },
+      "expectedError": "age_below_minimum"
+    },
+    {
+      "id": "turkey_male-first-supported-day-1-1",
+      "profileId": "turkey_male",
+      "kind": "first-supported-day",
+      "researchOnly": false,
+      "input": {
+        "ageDays": 1,
+        "periodDays": 1,
+        "heads": 7
+      },
+      "selectedSourceRows": [
+        {
+          "day": 1,
+          "grams": 3
+        }
+      ],
+      "expected": {
+        "startDay": 1,
+        "endDay": 1,
+        "selectedDays": 1,
+        "gramsPerHead": 3,
+        "totalGrams": 21,
+        "totalKg": 0.021,
+        "phaseTotals": [
+          {
+            "feedId": "turkey_male-1",
+            "startDay": 1,
+            "endDay": 1,
+            "days": 1,
+            "gramsPerHead": 3,
+            "totalGrams": 21,
+            "kg": 0.021
+          }
+        ]
+      }
+    },
+    {
+      "id": "turkey_male-first-three-days-1-3",
+      "profileId": "turkey_male",
+      "kind": "first-three-days",
+      "researchOnly": false,
+      "input": {
+        "ageDays": 1,
+        "periodDays": 3,
+        "heads": 10
+      },
+      "selectedSourceRows": [
+        {
+          "day": 1,
+          "grams": 3
+        },
+        {
+          "day": 2,
+          "grams": 7
+        },
+        {
+          "day": 3,
+          "grams": 10
+        }
+      ],
+      "expected": {
+        "startDay": 1,
+        "endDay": 3,
+        "selectedDays": 3,
+        "gramsPerHead": 20,
+        "totalGrams": 200,
+        "totalKg": 0.2,
+        "phaseTotals": [
+          {
+            "feedId": "turkey_male-1",
+            "startDay": 1,
+            "endDay": 3,
+            "days": 3,
+            "gramsPerHead": 20,
+            "totalGrams": 200,
+            "kg": 0.2
+          }
+        ]
+      }
+    },
+    {
+      "id": "turkey_male-last-day-154-1",
+      "profileId": "turkey_male",
+      "kind": "last-day",
+      "researchOnly": false,
+      "input": {
+        "ageDays": 154,
+        "periodDays": 1,
+        "heads": 2
+      },
+      "selectedSourceRows": [
+        {
+          "day": 154,
+          "grams": 803
+        }
+      ],
+      "expected": {
+        "startDay": 154,
+        "endDay": 154,
+        "selectedDays": 1,
+        "gramsPerHead": 803,
+        "totalGrams": 1606,
+        "totalKg": 1.606,
+        "phaseTotals": [
+          {
+            "feedId": "turkey_male-3",
+            "startDay": 154,
+            "endDay": 154,
+            "days": 1,
+            "gramsPerHead": 803,
+            "totalGrams": 1606,
+            "kg": 1.606
+          }
+        ]
+      }
+    },
+    {
+      "id": "turkey_male-phase-boundary-41-2",
+      "profileId": "turkey_male",
+      "kind": "phase-boundary",
+      "researchOnly": false,
+      "input": {
+        "ageDays": 41,
+        "periodDays": 2,
+        "heads": 3
+      },
+      "selectedSourceRows": [
+        {
+          "day": 41,
+          "grams": 174
+        },
+        {
+          "day": 42,
+          "grams": 180
+        }
+      ],
+      "expected": {
+        "startDay": 41,
+        "endDay": 42,
+        "selectedDays": 2,
+        "gramsPerHead": 354,
+        "totalGrams": 1062,
+        "totalKg": 1.062,
+        "phaseTotals": [
+          {
+            "feedId": "turkey_male-1",
+            "startDay": 41,
+            "endDay": 41,
+            "days": 1,
+            "gramsPerHead": 174,
+            "totalGrams": 522,
+            "kg": 0.522
+          },
+          {
+            "feedId": "turkey_male-2",
+            "startDay": 42,
+            "endDay": 42,
+            "days": 1,
+            "gramsPerHead": 180,
+            "totalGrams": 540,
+            "kg": 0.54
+          }
+        ]
+      }
+    },
+    {
+      "id": "turkey_male-phase-boundary-97-2",
+      "profileId": "turkey_male",
+      "kind": "phase-boundary",
+      "researchOnly": false,
+      "input": {
+        "ageDays": 97,
+        "periodDays": 2,
+        "heads": 3
+      },
+      "selectedSourceRows": [
+        {
+          "day": 97,
+          "grams": 523
+        },
+        {
+          "day": 98,
+          "grams": 531
+        }
+      ],
+      "expected": {
+        "startDay": 97,
+        "endDay": 98,
+        "selectedDays": 2,
+        "gramsPerHead": 1054,
+        "totalGrams": 3162,
+        "totalKg": 3.162,
+        "phaseTotals": [
+          {
+            "feedId": "turkey_male-2",
+            "startDay": 97,
+            "endDay": 97,
+            "days": 1,
+            "gramsPerHead": 523,
+            "totalGrams": 1569,
+            "kg": 1.569
+          },
+          {
+            "feedId": "turkey_male-3",
+            "startDay": 98,
+            "endDay": 98,
+            "days": 1,
+            "gramsPerHead": 531,
+            "totalGrams": 1593,
+            "kg": 1.593
+          }
+        ]
+      }
+    },
+    {
+      "id": "turkey_male-one-day-after-end",
+      "profileId": "turkey_male",
+      "kind": "validation",
+      "researchOnly": false,
+      "input": {
+        "ageDays": 154,
+        "periodDays": 2,
+        "heads": 1
+      },
+      "expectedError": "interval_out_of_range"
+    },
+    {
+      "id": "turkey_male-before-supported-start",
+      "profileId": "turkey_male",
+      "kind": "validation",
+      "researchOnly": false,
+      "input": {
+        "ageDays": 0,
+        "periodDays": 1,
+        "heads": 1
+      },
+      "expectedError": "age_below_minimum"
+    },
+    {
+      "id": "turkey_female-first-supported-day-1-1",
+      "profileId": "turkey_female",
+      "kind": "first-supported-day",
+      "researchOnly": false,
+      "input": {
+        "ageDays": 1,
+        "periodDays": 1,
+        "heads": 7
+      },
+      "selectedSourceRows": [
+        {
+          "day": 1,
+          "grams": 4
+        }
+      ],
+      "expected": {
+        "startDay": 1,
+        "endDay": 1,
+        "selectedDays": 1,
+        "gramsPerHead": 4,
+        "totalGrams": 28,
+        "totalKg": 0.028,
+        "phaseTotals": [
+          {
+            "feedId": "turkey_female-1",
+            "startDay": 1,
+            "endDay": 1,
+            "days": 1,
+            "gramsPerHead": 4,
+            "totalGrams": 28,
+            "kg": 0.028
+          }
+        ]
+      }
+    },
+    {
+      "id": "turkey_female-first-three-days-1-3",
+      "profileId": "turkey_female",
+      "kind": "first-three-days",
+      "researchOnly": false,
+      "input": {
+        "ageDays": 1,
+        "periodDays": 3,
+        "heads": 10
+      },
+      "selectedSourceRows": [
+        {
+          "day": 1,
+          "grams": 4
+        },
+        {
+          "day": 2,
+          "grams": 7
+        },
+        {
+          "day": 3,
+          "grams": 11
+        }
+      ],
+      "expected": {
+        "startDay": 1,
+        "endDay": 3,
+        "selectedDays": 3,
+        "gramsPerHead": 22,
+        "totalGrams": 220,
+        "totalKg": 0.22,
+        "phaseTotals": [
+          {
+            "feedId": "turkey_female-1",
+            "startDay": 1,
+            "endDay": 3,
+            "days": 3,
+            "gramsPerHead": 22,
+            "totalGrams": 220,
+            "kg": 0.22
+          }
+        ]
+      }
+    },
+    {
+      "id": "turkey_female-last-day-140-1",
+      "profileId": "turkey_female",
+      "kind": "last-day",
+      "researchOnly": false,
+      "input": {
+        "ageDays": 140,
+        "periodDays": 1,
+        "heads": 2
+      },
+      "selectedSourceRows": [
+        {
+          "day": 140,
+          "grams": 404
+        }
+      ],
+      "expected": {
+        "startDay": 140,
+        "endDay": 140,
+        "selectedDays": 1,
+        "gramsPerHead": 404,
+        "totalGrams": 808,
+        "totalKg": 0.808,
+        "phaseTotals": [
+          {
+            "feedId": "turkey_female-3",
+            "startDay": 140,
+            "endDay": 140,
+            "days": 1,
+            "gramsPerHead": 404,
+            "totalGrams": 808,
+            "kg": 0.808
+          }
+        ]
+      }
+    },
+    {
+      "id": "turkey_female-phase-boundary-41-2",
+      "profileId": "turkey_female",
+      "kind": "phase-boundary",
+      "researchOnly": false,
+      "input": {
+        "ageDays": 41,
+        "periodDays": 2,
+        "heads": 3
+      },
+      "selectedSourceRows": [
+        {
+          "day": 41,
+          "grams": 149
+        },
+        {
+          "day": 42,
+          "grams": 154
+        }
+      ],
+      "expected": {
+        "startDay": 41,
+        "endDay": 42,
+        "selectedDays": 2,
+        "gramsPerHead": 303,
+        "totalGrams": 909,
+        "totalKg": 0.909,
+        "phaseTotals": [
+          {
+            "feedId": "turkey_female-1",
+            "startDay": 41,
+            "endDay": 41,
+            "days": 1,
+            "gramsPerHead": 149,
+            "totalGrams": 447,
+            "kg": 0.447
+          },
+          {
+            "feedId": "turkey_female-2",
+            "startDay": 42,
+            "endDay": 42,
+            "days": 1,
+            "gramsPerHead": 154,
+            "totalGrams": 462,
+            "kg": 0.462
+          }
+        ]
+      }
+    },
+    {
+      "id": "turkey_female-phase-boundary-97-2",
+      "profileId": "turkey_female",
+      "kind": "phase-boundary",
+      "researchOnly": false,
+      "input": {
+        "ageDays": 97,
+        "periodDays": 2,
+        "heads": 3
+      },
+      "selectedSourceRows": [
+        {
+          "day": 97,
+          "grams": 341
+        },
+        {
+          "day": 98,
+          "grams": 343
+        }
+      ],
+      "expected": {
+        "startDay": 97,
+        "endDay": 98,
+        "selectedDays": 2,
+        "gramsPerHead": 684,
+        "totalGrams": 2052,
+        "totalKg": 2.052,
+        "phaseTotals": [
+          {
+            "feedId": "turkey_female-2",
+            "startDay": 97,
+            "endDay": 97,
+            "days": 1,
+            "gramsPerHead": 341,
+            "totalGrams": 1023,
+            "kg": 1.023
+          },
+          {
+            "feedId": "turkey_female-3",
+            "startDay": 98,
+            "endDay": 98,
+            "days": 1,
+            "gramsPerHead": 343,
+            "totalGrams": 1029,
+            "kg": 1.029
+          }
+        ]
+      }
+    },
+    {
+      "id": "turkey_female-one-day-after-end",
+      "profileId": "turkey_female",
+      "kind": "validation",
+      "researchOnly": false,
+      "input": {
+        "ageDays": 140,
+        "periodDays": 2,
+        "heads": 1
+      },
+      "expectedError": "interval_out_of_range"
+    },
+    {
+      "id": "turkey_female-before-supported-start",
+      "profileId": "turkey_female",
+      "kind": "validation",
+      "researchOnly": false,
+      "input": {
+        "ageDays": 0,
+        "periodDays": 1,
+        "heads": 1
+      },
+      "expectedError": "age_below_minimum"
+    },
+    {
+      "id": "duck-first-supported-day-1-1",
+      "profileId": "duck",
+      "kind": "first-supported-day",
+      "researchOnly": false,
+      "input": {
+        "ageDays": 1,
+        "periodDays": 1,
+        "heads": 7
+      },
+      "selectedSourceRows": [
+        {
+          "day": 1,
+          "grams": 4
+        }
+      ],
+      "expected": {
+        "startDay": 1,
+        "endDay": 1,
+        "selectedDays": 1,
+        "gramsPerHead": 4,
+        "totalGrams": 28,
+        "totalKg": 0.028,
+        "phaseTotals": [
+          {
+            "feedId": "duck-1",
+            "startDay": 1,
+            "endDay": 1,
+            "days": 1,
+            "gramsPerHead": 4,
+            "totalGrams": 28,
+            "kg": 0.028
+          }
+        ]
+      }
+    },
+    {
+      "id": "duck-first-three-days-1-3",
+      "profileId": "duck",
+      "kind": "first-three-days",
+      "researchOnly": false,
+      "input": {
+        "ageDays": 1,
+        "periodDays": 3,
+        "heads": 10
+      },
+      "selectedSourceRows": [
+        {
+          "day": 1,
+          "grams": 4
+        },
+        {
+          "day": 2,
+          "grams": 8
+        },
+        {
+          "day": 3,
+          "grams": 12
+        }
+      ],
+      "expected": {
+        "startDay": 1,
+        "endDay": 3,
+        "selectedDays": 3,
+        "gramsPerHead": 24,
+        "totalGrams": 240,
+        "totalKg": 0.24,
+        "phaseTotals": [
+          {
+            "feedId": "duck-1",
+            "startDay": 1,
+            "endDay": 3,
+            "days": 3,
+            "gramsPerHead": 24,
+            "totalGrams": 240,
+            "kg": 0.24
+          }
+        ]
+      }
+    },
+    {
+      "id": "duck-last-day-56-1",
+      "profileId": "duck",
+      "kind": "last-day",
+      "researchOnly": false,
+      "input": {
+        "ageDays": 56,
+        "periodDays": 1,
+        "heads": 2
+      },
+      "selectedSourceRows": [
+        {
+          "day": 56,
+          "grams": 201
+        }
+      ],
+      "expected": {
+        "startDay": 56,
+        "endDay": 56,
+        "selectedDays": 1,
+        "gramsPerHead": 201,
+        "totalGrams": 402,
+        "totalKg": 0.402,
+        "phaseTotals": [
+          {
+            "feedId": "duck-2",
+            "startDay": 56,
+            "endDay": 56,
+            "days": 1,
+            "gramsPerHead": 201,
+            "totalGrams": 402,
+            "kg": 0.402
+          }
+        ]
+      }
+    },
+    {
+      "id": "duck-phase-boundary-27-2",
+      "profileId": "duck",
+      "kind": "phase-boundary",
+      "researchOnly": false,
+      "input": {
+        "ageDays": 27,
+        "periodDays": 2,
+        "heads": 3
+      },
+      "selectedSourceRows": [
+        {
+          "day": 27,
+          "grams": 177
+        },
+        {
+          "day": 28,
+          "grams": 179
+        }
+      ],
+      "expected": {
+        "startDay": 27,
+        "endDay": 28,
+        "selectedDays": 2,
+        "gramsPerHead": 356,
+        "totalGrams": 1068,
+        "totalKg": 1.068,
+        "phaseTotals": [
+          {
+            "feedId": "duck-1",
+            "startDay": 27,
+            "endDay": 27,
+            "days": 1,
+            "gramsPerHead": 177,
+            "totalGrams": 531,
+            "kg": 0.531
+          },
+          {
+            "feedId": "duck-2",
+            "startDay": 28,
+            "endDay": 28,
+            "days": 1,
+            "gramsPerHead": 179,
+            "totalGrams": 537,
+            "kg": 0.537
+          }
+        ]
+      }
+    },
+    {
+      "id": "duck-one-day-after-end",
+      "profileId": "duck",
+      "kind": "validation",
+      "researchOnly": false,
+      "input": {
+        "ageDays": 56,
+        "periodDays": 2,
+        "heads": 1
+      },
+      "expectedError": "interval_out_of_range"
+    },
+    {
+      "id": "duck-before-supported-start",
+      "profileId": "duck",
+      "kind": "validation",
+      "researchOnly": false,
+      "input": {
+        "ageDays": 0,
+        "periodDays": 1,
+        "heads": 1
+      },
+      "expectedError": "age_below_minimum"
+    }
+  ]
+}

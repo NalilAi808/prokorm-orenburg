@@ -1,0 +1,242 @@
+{
+  "reviewedOn": "2026-10-23",
+  "cases": [
+    {
+      "id": "glazov-1",
+      "profileId": "glazovskiy-broilers-industrial-1-40",
+      "input": {
+        "age": 1,
+        "days": 10,
+        "heads": 30
+      },
+      "expected": {
+        "minKg": 9.15,
+        "maxKg": 9.15
+      },
+      "perFeedKg": {
+        "pk-5-0": 9.15
+      }
+    },
+    {
+      "id": "glazov-2",
+      "profileId": "glazovskiy-broilers-industrial-1-40",
+      "input": {
+        "age": 1,
+        "days": 40,
+        "heads": 30
+      },
+      "expected": {
+        "minKg": 128.4,
+        "maxKg": 128.4
+      },
+      "perFeedKg": {
+        "pk-5-0": 9.15,
+        "pk-5-1": 29.76,
+        "pk-5-2": 19.68,
+        "pk-6-1": 40.14,
+        "pk-6-2": 29.67
+      }
+    },
+    {
+      "id": "glazov-3",
+      "profileId": "glazovskiy-broilers-industrial-1-40",
+      "input": {
+        "age": 15,
+        "days": 7,
+        "heads": 30
+      },
+      "expected": {
+        "minKg": 19.02,
+        "maxKg": 19.02
+      },
+      "perFeedKg": {
+        "pk-5-1": 19.02
+      }
+    },
+    {
+      "id": "glazov-4",
+      "profileId": "glazovskiy-hens-start-layer-5-15",
+      "input": {
+        "age": 5,
+        "days": 5,
+        "heads": 50
+      },
+      "expected": {
+        "minKg": 80.5,
+        "maxKg": 80.5
+      },
+      "perFeedKg": {
+        "start-layer": 80.5
+      }
+    },
+    {
+      "id": "glazov-5",
+      "profileId": "glazovskiy-geese-industrial-1-8",
+      "input": {
+        "age": 1,
+        "days": 3,
+        "heads": 20
+      },
+      "expected": {
+        "minKg": 32.9,
+        "maxKg": 32.9
+      },
+      "perFeedKg": {
+        "pk-31": 32.9
+      }
+    },
+    {
+      "id": "glazov-6",
+      "profileId": "glazovskiy-broilers-industrial-1-40",
+      "input": {
+        "age": 9,
+        "days": 4,
+        "heads": 10
+      },
+      "expected": {
+        "minKg": 2.06,
+        "maxKg": 2.06
+      },
+      "perFeedKg": {
+        "pk-5-0": 0.94,
+        "pk-5-1": 1.12
+      }
+    },
+    {
+      "id": "glazov-7",
+      "profileId": "glazovskiy-hens-start-layer-5-15",
+      "input": {
+        "age": 5,
+        "days": 1,
+        "heads": 1
+      },
+      "expected": {
+        "minKg": 0.28,
+        "maxKg": 0.28
+      },
+      "perFeedKg": {
+        "start-layer": 0.28
+      }
+    },
+    {
+      "id": "glazov-8",
+      "profileId": "glazovskiy-geese-industrial-1-8",
+      "input": {
+        "age": 1,
+        "days": 8,
+        "heads": 20
+      },
+      "expected": {
+        "minKg": 233.94,
+        "maxKg": 233.94
+      },
+      "perFeedKg": {
+        "pk-31": 32.9,
+        "pk-32": 201.04
+      }
+    },
+    {
+      "id": "pdf_turkey_adult_30days_10heads",
+      "profileId": "ramenskiy_turkey_adult_layers",
+      "input": {
+        "heads": 10,
+        "days": 30
+      },
+      "expected": {
+        "minKg": 81,
+        "maxKg": 90
+      }
+    },
+    {
+      "id": "pdf_quail_weeks4and5_20heads",
+      "profileId": "ramenskiy_quail_mixed_lph",
+      "input": {
+        "heads": 20,
+        "days": 2,
+        "age": 4
+      },
+      "expected": {
+        "minKg": 3.5,
+        "maxKg": 6.58
+      }
+    },
+    {
+      "id": "pdf_quail_full_first8weeks_10heads",
+      "profileId": "ramenskiy_quail_mixed_lph",
+      "input": {
+        "heads": 10,
+        "days": 8,
+        "age": 1
+      },
+      "expected": {
+        "minKg": 7,
+        "maxKg": 13.16
+      }
+    },
+    {
+      "id": "pdf_quail_adult4weeks_50heads",
+      "profileId": "ramenskiy_quail_mixed_lph",
+      "input": {
+        "heads": 50,
+        "days": 4,
+        "age": 9
+      },
+      "expected": {
+        "minKg": 36.4,
+        "maxKg": 42
+      }
+    },
+    {
+      "id": "pdf_turkey_weeks8and9_20heads",
+      "profileId": "ramenskiy_turkey_young",
+      "input": {
+        "heads": 20,
+        "days": 2,
+        "age": 8
+      },
+      "expected": {
+        "minKg": 35.98,
+        "maxKg": 37.24
+      }
+    },
+    {
+      "id": "pdf_turkey_full17weeks_10heads",
+      "profileId": "ramenskiy_turkey_young",
+      "input": {
+        "heads": 10,
+        "days": 17,
+        "age": 1
+      },
+      "expected": {
+        "minKg": 158.48,
+        "maxKg": 163.94
+      }
+    },
+    {
+      "id": "pdf_rabbit_to90_30days_10heads",
+      "profileId": "ramenskiy_rabbit_to90",
+      "input": {
+        "heads": 10,
+        "days": 30,
+        "age": 28
+      },
+      "expected": {
+        "minKg": 30,
+        "maxKg": 45
+      }
+    },
+    {
+      "id": "pdf_rabbit_to120_60days_10heads",
+      "profileId": "ramenskiy_rabbit_to120",
+      "input": {
+        "heads": 10,
+        "days": 60,
+        "age": 28
+      },
+      "expected": {
+        "minKg": 60,
+        "maxKg": 90
+      }
+    }
+  ]
+}

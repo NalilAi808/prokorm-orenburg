@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{PAGE_TITLE}}</title>
+  <meta name="description" content="{{PAGE_DESCRIPTION}}">
+  <meta name="robots" content="{{ROBOTS}}">
+  <meta name="theme-color" content="#263f32">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="{{PAGE_TITLE}}">
+  <meta property="og:description" content="{{PAGE_DESCRIPTION}}">
+  <meta property="og:site_name" content="Про.Корм">
+  <meta property="og:image" content="{{ORIGIN}}/assets/logo-original.png">
+  <meta property="og:image:alt" content="Логотип Про.Корм">
+  <meta property="og:image:width" content="1254">
+  <meta property="og:image:height" content="1254">
+  <meta property="og:url" content="{{PAGE_URL}}">
+  <link rel="canonical" href="{{PAGE_URL}}">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/seo.css">
+  <link rel="alternate" type="application/json" href="{{PAGE_DATA_URL}}" title="{{PAGE_TITLE}}">
+  {{PRELOAD}}
+  <script type="application/ld+json">{{SCHEMA}}</script>
+  <script type="application/json" id="store-settings">{{CLIENT_SETTINGS}}</script>
+  <script type="application/json" id="shopping-products">{{SHOPPING_PRODUCTS}}</script>
+  <script src="/analytics.js" defer></script>
+  <script src="/app.js" defer></script>
+  <script src="/shopping-list.js" defer></script>
+  {{EXTRA_SCRIPT}}
+</head>
+<body>
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-up-right" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="m7 3 3 5-3 3c1 3 3 5 6 6l3-3 5 3v3c0 1-1 2-3 1C9 20 4 15 3 6c-1-2 0-3 1-3h3Z"/></symbol>
+    <symbol id="i-grain" viewBox="0 0 24 24"><path d="M12 22V5m0 5C7 10 5 7 5 4c5 0 7 2 7 6Zm0 6c-5 0-7-3-7-6 5 0 7 2 7 6Zm0-3c5 0 7-3 7-6-5 0-7 2-7 6Zm0 6c5 0 7-3 7-6-5 0-7 2-7 6ZM12 6c-3-2-3-4 0-6 3 2 3 4 0 6Z"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="m7 7-2-5h14l-2 5 4 12c.5 2-1 3-3 3H6c-2 0-3.5-1-3-3L7 7Zm0 0h10M9 13h6m-3-3v6"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 3C7 2 2 8 6 16c8 4 14-1 14-13ZM4 21 16 9"/></symbol>
+    <symbol id="i-salt" viewBox="0 0 24 24"><path d="m4 8 8-5 8 5v10l-8 4-8-4V8Zm0 0 8 5 8-5m-8 5v9M8 6l8 5"/></symbol>
+    <symbol id="i-shell" viewBox="0 0 24 24"><path d="M7 19c-7-3-6-9-3-9-2-6 3-8 5-5 0-5 6-5 6 0 3-3 7 0 5 5 4 0 3 7-3 9l-2 3H9l-2-3Zm1-9 3 9m5-9-3 9m-1-12v12"/></symbol>
+    <symbol id="i-bowl" viewBox="0 0 24 24"><path d="M3 10h18l-2 10H5L3 10Zm-1 0h20M9 7V3m6 4V3"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 2 9 4v6c0 5-9 10-9 10S3 17 3 12V6l9-4Zm-5 10 3 3 7-7"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></symbol>
+    <symbol id="i-telegram" viewBox="0 0 24 24"><path d="m2 11 19-8-4 18-6-5-4 3v-6l10-7-12 7-3-2Z"/></symbol>
+    <symbol id="i-max" viewBox="0 0 24 24"><path d="M21 11a9 9 0 0 1-9 9H4l-1 2V11a9 9 0 1 1 18 0Z"/><path d="M8 14V9l4 4 4-4v5"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 5h12v13H2V5Zm12 5h4l4 5v3h-8"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/></symbol>
+  </svg>
+  <a class="skip-link" href="#main">К содержимому</a>
+  <div class="location-strip"><div class="container strip-inner"><span><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> {{CITY}}, {{ADDRESS}}</span><a href="#contacts">Въезд с улицы Терешковой <span aria-hidden="true">↗</span></a></div></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      {{BRAND}}
+      <nav class="main-nav" id="main-nav" aria-label="Основная навигация"><a href="/#catalog">Ассортимент</a><a href="/brands/">Производители</a><a href="/pamyatki/">Памятки</a><a href="/kalkulyator/">Калькулятор</a><a href="#contacts">Контакты</a></nav>
+      <a class="header-shopping" href="/spisok-pokupok/" aria-label="Список покупок"><svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg><span class="header-shopping-label">Список</span><span class="list-count" data-list-count>0</span></a>
+      <a class="header-phone" href="tel:{{PHONE}}"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span>{{PHONE_DISPLAY}}</span></a>
+      <button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Открыть меню"><span></span><span></span></button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero container" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="small-sun" aria-hidden="true">✳</span> МАГАЗИН ДЛЯ ВАШЕГО ХОЗЯЙСТВА</p>
+        <h1 id="hero-title">Корма и зерно<br><em>в Оренбурге.</em></h1>
+        <p class="hero-description">Для домашнего хозяйства и ферм. Комбикорма, зерно, добавки и товары для ухода за птицей и животными в&nbsp;«Про.Корм».</p>
+        <div class="hero-actions"><a class="button button-primary" href="#catalog">Выбрать товары <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="text-link" href="#contacts">Как нас найти <svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></a></div>
+        <div class="hero-note"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><div><strong>Рядом, на Берёзке, 22</strong><span>Наличие и стоимость подскажем по телефону</span></div></div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-photo"><img src="/assets/hero.jpg" srcset="/assets/hero-640.jpg 640w, /assets/hero.jpg 1122w" sizes="(max-width: 600px) calc(100vw - 40px), (max-width: 1336px) 44vw, 580px" alt="Иллюстрация: мешок пшеницы, зерно кукурузы и кормовые гранулы" width="1122" height="1402" fetchpriority="high"><span class="photo-credit">Фотоиллюстрация</span></div>
+        <div class="hero-roundel"><img src="/assets/logo.png" alt="Логотип Про.Корм с изображениями сельскохозяйственных животных и птицы" width="384" height="384"></div>
+        <div class="hero-caption"><span class="caption-line"></span> Для небольшого подворья<br>и большого хозяйства</div>
+      </div>
+    </section>
+    <div class="range-strip"><div class="container range-inner"><span>ПТИЦА</span><i></i><span>ПОРОСЯТА И СВИНЬИ</span><i></i><span>КРОЛИКИ</span><i></i><span>ТОВАРЫ ДЛЯ ХОЗЯЙСТВА</span><svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg></div></div>
+    {{DISTRIBUTOR_SECTION}}
+    <section class="catalog-section section container" id="catalog" aria-labelledby="catalog-title">
+      <div class="section-heading"><div><p class="eyebrow">ЧТО ЕСТЬ В АССОРТИМЕНТЕ</p><h2 id="catalog-title">Корма и товары<br><em>для хозяйства.</em></h2></div><p class="section-intro">От мешка зерна до поилки.<br>Выберите раздел или найдите нужный товар.<br>Цены и наличие уточняйте перед покупкой.</p></div>
+      {{ANIMAL_SELECTOR}}
+      <nav class="category-guides" aria-label="Разделы каталога">{{CATEGORY_LINKS}}</nav>
+      <div class="catalog-tools"><div class="filters" role="group" aria-label="Категории товаров"><button class="filter is-active" type="button" data-filter="all" aria-pressed="true">Все товары <span>{{TOTAL_PRODUCTS}}</span></button>{{CATEGORY_BUTTONS}}</div><label class="search-box"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span class="sr-only">Найти товар в каталоге</span><input id="catalog-search" type="search" placeholder="Например, ракушка или поилка" autocomplete="off"><button id="search-clear" type="button" aria-label="Очистить поиск" hidden><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></label></div>
+      <p class="search-result sr-only" role="status" aria-live="polite" id="search-result"></p>
+      <div id="catalog-groups">{{CATALOG}}</div>
+      <div class="empty-state" id="empty-state" hidden><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><h3>Такой товар не нашёлся</h3><p>Попробуйте другое название или позвоните нам.</p><button class="button button-light" type="button" id="reset-search">Показать весь ассортимент</button></div>
+      <div class="catalog-footnote"><a href="/catalog.csv" download>Скачать ассортимент</a><a href="tel:{{PHONE}}">Уточнить цену и наличие <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+    </section>
+    {{BRANDS_SECTION}}
+    {{GUIDES_SECTION}}
+    {{CALCULATOR_SECTION}}
+    <section class="store-facts section container" aria-labelledby="store-facts-title"><div class="store-identity"><img src="/assets/logo.png" alt="Про.Корм" width="384" height="384" loading="lazy"></div><div><p class="eyebrow">О МАГАЗИНЕ</p><h2 id="store-facts-title">«Про.Корм»<br><em>на Берёзке, 22.</em></h2><p class="facts-description">{{STORE_DESCRIPTION}}</p><dl class="facts-list"><div><dt>Адрес</dt><dd>{{CITY}}, {{ADDRESS}}</dd></div><div><dt>График</dt><dd>{{HOURS_DISPLAY}}</dd></div><div><dt>Покупка</dt><dd>Самовывоз из магазина. Цену и наличие уточняйте по телефону.</dd></div><div><dt>Оплата</dt><dd>{{PAYMENT_METHODS}}.</dd></div><div><dt>Отправка</dt><dd>Собственной доставки нет. Отправку через Яндекс Доставку согласуйте перед покупкой.</dd></div></dl><a class="text-link" href="#contacts">Посмотреть схему проезда <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></section>
+    <section class="buy-section" id="buy" aria-labelledby="buy-title"><div class="container buy-grid">
+      <div class="buy-heading"><p class="eyebrow">ПОКУПКА БЕЗ ЛИШНИХ ХЛОПОТ</p><h2 id="buy-title">Выбрали корм?<br><em>Заезжайте к нам.</em></h2><a class="button button-cream" href="tel:{{PHONE}}"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>{{PHONE_DISPLAY}}</a></div>
+      <div class="buy-steps"><div class="buy-step"><span>01</span><div><h3>Соберите список</h3><p>Выберите корм, добавки или инвентарь. Нажмите «В список покупок» и укажите количество.</p></div></div><div class="buy-step"><span>02</span><div><h3>Уточните наличие и цену</h3><p>Скопируйте список или позвоните продавцу. Оплата: {{PAYMENT_METHODS}}.</p></div></div><div class="buy-step"><span>03</span><div><h3>Приезжайте на Берёзку, 22</h3><p>Въезд с улицы Терешковой. Ниже есть схема, чтобы найти вход.</p></div></div></div>
+      <div class="delivery-note"><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg><strong>Если нужна отправка</strong><p>Собственной доставки нет. Возможность отправки через Яндекс Доставку уточняйте перед покупкой.</p></div>
+    </div></section>
+    {{CHANNELS_SECTION}}
+    <section class="faq-section section container" id="faq" aria-labelledby="faq-title"><div class="faq-heading"><p class="eyebrow">ПЕРЕД ПОЕЗДКОЙ</p><h2 id="faq-title">Часто<br><em>спрашивают.</em></h2><p>Остались вопросы?<br><a href="tel:{{PHONE}}">Позвоните нам <span aria-hidden="true">↗</span></a></p></div><div class="faq-list">{{FAQ}}
+    </div></section>
+    <section class="contacts-section" id="contacts" aria-labelledby="contacts-title">
+      <div class="container">
+        <div class="arrival-heading">
+          <div class="contacts-copy">
+            <p class="eyebrow">КАК НАС НАЙТИ</p>
+            <h2 id="contacts-title">Ждём вас<br><em>на Берёзке, 22.</em></h2>
+            <p class="arrival-directions">С улицы Терешковой поверните на внутренний проезд и двигайтесь прямо вдоль зелёной полосы к зданию 22. На схеме показан путь, а на фото можно рассмотреть ворота склада.</p>
+          </div>
+          <div class="arrival-contact">
+            <div class="contact-address"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><strong>{{CITY}}, {{ADDRESS}}</strong></div>
+            <a class="contact-phone" href="tel:{{PHONE}}">{{PHONE_DISPLAY}}</a>
+            <p class="hours-note">{{HOURS_DISPLAY}} · по местному времени</p>
+            <a class="button button-primary" href="{{MAP_URL}}" target="_blank" rel="noopener noreferrer">Открыть в Яндекс Картах <svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></a>
+            <p class="map-name-note">«Про.Корм» на Берёзке, 22. В Яндекс Картах наша точка обозначена как «Мегакорм».</p><div class="arrival-payment"><strong>Оплата</strong><span>{{PAYMENT_METHODS}}.</span></div>
+          </div>
+        </div>
+        <div class="arrival-visuals">
+          <div class="map-card">
+            <div class="arrival-card-heading"><span class="arrival-number" aria-hidden="true">01</span><h3>Проезд к магазину</h3></div>
+            <img src="/assets/route.svg" width="838" height="564" alt="Маршрут: вверх по Терешковой, затем направо на верхний проезд вдоль зелёной полосы к зданию 22. Про.Корм отмечен зелёной меткой справа вверху." loading="lazy" decoding="async">
+            <div class="map-card-footer"><span><span class="route-dot"></span> Въезд с Терешковой</span><button class="map-expand" id="open-map" type="button">Увеличить схему <svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></button></div>
+          </div>
+          <figure class="warehouse-card">
+            <div class="arrival-card-heading"><span class="arrival-number" aria-hidden="true">02</span><h3>Вход в склад</h3></div>
+            <a class="warehouse-photo" href="/assets/warehouse-1760.jpg" target="_blank" rel="noopener noreferrer" aria-label="Открыть фотографию ворот склада крупнее в новой вкладке"><img src="/assets/warehouse-880.jpg" srcset="/assets/warehouse-880.jpg 880w, /assets/warehouse-1760.jpg 1760w" sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1336px) 43vw, 574px" width="1760" height="940" alt="Вход в склад Про.Корм: открытые серые металлические ворота, внутри погрузчик, у входа мешки с кормом." loading="lazy" decoding="async"></a>
+            <figcaption><div><strong>Ориентир на месте</strong><p>Серые металлические ворота с плакатами кормов. На фото виден вход снаружи.</p></div><a class="warehouse-expand" href="/assets/warehouse-1760.jpg" target="_blank" rel="noopener noreferrer">Рассмотреть вход <svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></a></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner">{{BRAND}}<p>Корма, зерно и товары для хозяйства.<br>{{CITY}}, {{ADDRESS}}</p><span class="copyright">© Про.Корм, 2026</span></div><nav class="container footer-catalog" aria-label="Каталог внизу страницы">{{CATEGORY_LINKS}}<a href="/dlya-zhivotnyh/">По животным</a><a href="/spisok-pokupok/">Список покупок</a><a href="/brands/">Производители</a><a href="/pamyatki/">Полезные памятки</a>{{CHANNEL_LINKS}}</nav></footer>
+  <div class="mobile-actions"><a href="tel:{{PHONE}}"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Позвонить</a><a href="#contacts"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Как доехать</a><a href="/spisok-pokupok/"><svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg>Список <span data-list-count>0</span></a></div>
+  <p class="shopping-status" id="shopping-status" role="status" aria-live="polite"></p>
+  <dialog id="product-dialog" class="product-dialog" aria-labelledby="dialog-title"><button class="dialog-close" type="button" data-close-dialog aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button><span class="dialog-symbol"><svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg></span><p class="eyebrow">УТОЧНИТЬ НАЛИЧИЕ</p><h2 id="dialog-title"></h2><p id="dialog-description"></p><p class="dialog-help">Назовите этот товар продавцу. Уточним наличие, фасовку и стоимость.</p><a class="button button-primary" href="tel:{{PHONE}}"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>{{PHONE_DISPLAY}}</a><button class="copy-product" id="copy-product" type="button"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Скопировать название</span></button><p id="copy-status" class="sr-only" role="status" aria-live="polite"></p></dialog>
+  <dialog id="map-dialog" class="map-dialog" aria-labelledby="map-dialog-title"><div class="map-dialog-header"><h2 id="map-dialog-title">Как проехать в «Про.Корм»</h2><button class="dialog-close" type="button" data-close-dialog aria-label="Закрыть схему"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div><img src="/assets/route.svg" alt="Увеличенная схема: с Терешковой направо на верхний внутренний проезд, затем прямо к Про.Корм на Берёзке, 22." width="838" height="564" loading="lazy"><p class="map-dialog-note">С Терешковой поверните на внутренний проезд и двигайтесь прямо к зданию 22. Схема помогает найти магазин; дорожные ограничения проверяйте по знакам.</p><div class="map-dialog-actions"><a class="button button-primary" href="{{MAP_URL}}" target="_blank" rel="noopener noreferrer">Открыть точку на карте <svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></a><a class="text-link" href="/assets/route.svg" target="_blank" rel="noopener noreferrer">Открыть схему отдельно</a><a class="text-link" href="/assets/route-original.png" target="_blank" rel="noopener noreferrer">Исходная карта</a></div></dialog>
+  <noscript><p class="noscript-note">Все товары доступны в разделах каталога. Для уточнения наличия позвоните: <a href="tel:{{PHONE}}">{{PHONE_DISPLAY}}</a>.</p></noscript>
+</body>
+</html>

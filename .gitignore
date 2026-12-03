@@ -1,0 +1,14 @@
+.DS_Store
+node_modules/
+.sites-local/
+*.tar.gz
+*.log
+qa/
+dist/
+_site/
+.openai/
+BUILD_NOTES.md
+arrival-preview.html
+src/assets/hero.png
+.env
+.env.*

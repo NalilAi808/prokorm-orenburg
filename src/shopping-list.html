@@ -1,0 +1,17 @@
+<main id="main">
+  <nav class="container breadcrumbs" aria-label="Хлебные крошки"><a href="/">Про.Корм</a><span aria-hidden="true">/</span><span aria-current="page">Список покупок</span></nav>
+  <section class="content-intro container"><p class="eyebrow">ПОДГОТОВЬТЕСЬ К ПОКУПКЕ</p><h1>Ваш список<br><em>для расчёта.</em></h1><p>Добавляйте товары из каталога, указывайте количество и копируйте готовый запрос. Цену, наличие и фасовку подтвердит продавец.</p></section>
+  <section class="container shopping-section" id="shopping-root" aria-label="Выбранные товары">
+    <p class="shopping-storage-note" id="shopping-storage-note" hidden>Браузер не разрешает сохранить список. Перед уходом со страницы скопируйте его.</p>
+    <div class="shopping-empty" id="shopping-empty"><svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg><h2>Пока здесь нет товаров</h2><p>В карточке нужного товара нажмите «В список покупок».</p><a class="button button-primary" id="shopping-catalog-link" href="/#catalog">Перейти к каталогу <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="text-link" href="/dlya-zhivotnyh/">Выбрать по животным</a></div>
+    <div id="shopping-filled" hidden>
+      <div class="shopping-toolbar"><p>Позиций: <strong data-list-count>0</strong></p><a class="text-link" href="/#catalog">Добавить товары <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></a><button class="text-button" type="button" id="shopping-clear">Очистить список</button></div>
+      <ul class="shopping-items" id="shopping-items"></ul>
+      <p class="shopping-validation" id="shopping-validation" role="status" hidden>Проверьте количество в отмеченных строках. После исправления можно скопировать запрос.</p>
+      <div class="shopping-request"><div><h2>Уточнить стоимость и наличие</h2><p>Количество указывайте в выбранных единицах. Если фасовка неизвестна, оставьте «единицу уточнить».</p><p class="shopping-note">Список сохраняется в этом браузере. Он не является оформленным заказом и не резервирует товар.</p></div><div class="shopping-request-actions"><button class="button button-primary" type="button" id="shopping-copy">Скопировать список <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button><div id="shopping-contacts"></div><p id="shopping-contact-pending">Контакты продавца для отправки списка добавим здесь. Пока можно скопировать запрос и уточнить покупку по телефону: <a href="tel:{{PHONE}}">{{PHONE_DISPLAY}}</a>.</p><p id="shopping-contact-copy" hidden>Скопируйте список и вставьте его в переписку после открытия чата.</p></div></div>
+      <details class="shopping-text" id="shopping-text-details"><summary>Посмотреть текст запроса</summary><label class="sr-only" for="shopping-message">Список для отправки продавцу</label><textarea id="shopping-message" readonly rows="10"></textarea></details>
+    </div>
+    <noscript><p>Для составления списка включите JavaScript или назовите нужные товары по телефону <a href="tel:{{PHONE}}">{{PHONE_DISPLAY}}</a>.</p></noscript>
+  </section>
+  {{CONTACT_SECTION}}
+</main>

@@ -1,0 +1,62 @@
+<main id="main">
+  <nav class="container breadcrumbs" aria-label="Хлебные крошки"><a href="/">Про.Корм</a><span aria-hidden="true">/</span><span aria-current="page">Калькулятор</span></nav>
+  <section class="content-intro container calculator-intro"><p class="eyebrow">ПЛАНИРУЙТЕ ПОКУПКУ</p><h1>Сколько корма<br><em>нужно вашим животным.</em></h1><p>Выберите производителя, животных и программу кормления. Рассчитайте запас по опубликованным данным или по расходу в вашем хозяйстве.</p></section>
+  <section class="container calculator-section" aria-label="Расчёт корма">
+    <div class="calculator-switch" role="group" aria-label="Тип расчёта"><button type="button" class="calculator-tab is-active" data-calculator-mode="supply" aria-pressed="true" aria-controls="supply-panel">Запас по животным</button><button type="button" class="calculator-tab" data-calculator-mode="mix" aria-pressed="false" aria-controls="mix-panel">Смесь с БВМК</button></div>
+    <noscript><p class="calculator-note">Для интерактивного расчёта включите JavaScript. Формулы приведены ниже; также доступен <a href="https://megakorm.ru/#calc" target="_blank" rel="noopener noreferrer">калькулятор Мегакорм</a>.</p></noscript>
+    <div id="supply-panel" class="calculator-panel">
+      <div class="calculator-maker-picker"><h2>Какой корм используете?</h2><div class="calculator-makers" role="group" aria-label="Производитель корма">{{CALCULATOR_MANUFACTURERS}}</div></div>
+      <div class="calculator-heading"><h2>Для кого считаем запас?</h2><p>Одну возрастную группу считайте отдельно. Для животных разного возраста сделайте несколько расчётов.</p></div>
+      <div class="animal-options calculator-animals" role="group" aria-label="Животные для расчёта">{{CALCULATOR_ANIMALS}}</div>
+      <div class="calculator-layout">
+        <form id="feed-calculator" class="calculator-form" novalidate>
+          <div class="calculator-fields calculator-variants">{{CALCULATOR_VARIANTS}}</div>
+          <div class="calculator-fields calculator-program-fields"><label id="calc-program-field" for="calc-program">Программа или этап<select id="calc-program" aria-describedby="calc-scope"></select></label></div>
+          <div class="calculator-methods" role="group" aria-label="Источник расхода">
+            <button type="button" class="calculator-method is-active" data-feed-method="program" aria-pressed="true">По данным производителя</button>
+            <button type="button" class="calculator-method" data-feed-method="manual" aria-pressed="false">Свой расход</button>
+          </div>
+          <p id="calc-scope" class="calculator-scope" aria-live="polite">Выберите подходящую возрастную программу.</p>
+          <p id="calc-source-line" class="calculator-source-line"><a id="calc-source" href="https://megakorm.ru/#calc" target="_blank" rel="noopener noreferrer">Источник программы ↗</a><span id="calc-source-date"></span></p>
+          <div class="calculator-fields">
+            <label for="calc-heads">Количество голов<input id="calc-heads" type="text" inputmode="numeric" value="10" required autocomplete="off" aria-describedby="calc-error"></label>
+            <label id="calc-age-field" for="calc-age"><span class="calculator-field-title" id="calc-age-label">Возраст в первый день расчёта, дней</span><input id="calc-age" type="text" inputmode="numeric" placeholder="Укажите возраст" autocomplete="off" aria-describedby="age-help calc-error"><span id="age-help"></span></label>
+            <label for="calc-days"><span class="calculator-field-title" id="calc-days-label">Запас на сколько дней</span><input id="calc-days" type="text" inputmode="numeric" value="7" required autocomplete="off" aria-describedby="days-help calc-error"><span id="days-help">Включая первый день расчёта.</span></label>
+            <label for="calc-bag">Масса мешка, кг<input id="calc-bag" type="text" inputmode="decimal" placeholder="Масса вашей упаковки" autocomplete="off" aria-describedby="bag-help calc-error"><span id="bag-help">Необязательно. Для расчёта целых мешков и остатка после расходования.</span></label>
+            <label id="calc-rate-field" for="calc-rate" hidden>Расход на одну голову в сутки<input id="calc-rate" type="text" inputmode="decimal" placeholder="По инструкции или вашему учёту" autocomplete="off" aria-describedby="rate-help calc-error"><span id="rate-help">Расход выбранного корма, а не вес всего рациона. При изменении расхода сделайте отдельный расчёт.</span></label>
+            <label id="calc-unit-field" for="calc-unit" hidden>Единица суточного расхода<select id="calc-unit"><option value="g" selected>Граммы (г)</option><option value="kg">Килограммы (кг)</option></select></label>
+          </div>
+          <p id="calc-error" class="calculator-error" role="alert" hidden></p>
+          <div class="calculator-actions"><button type="submit" class="button button-primary">Рассчитать запас</button><button type="button" id="calc-reset" class="text-button">Сбросить</button></div>
+        </form>
+        <div class="calculator-output" aria-live="polite" aria-atomic="true"><p class="eyebrow">ВАШ РАСЧЁТ</p><p id="calc-placeholder" class="calculator-placeholder">Укажите возраст и нажмите «Рассчитать запас».</p><div id="calc-result" hidden><p class="calculator-result-group" id="calc-group"></p><p class="calculator-main-value"><span id="calc-total"></span><span>кг на весь период</span></p><dl class="calculator-results"><div><dt id="calc-daily-label">В среднем на всё поголовье в сутки</dt><dd id="calc-daily"></dd></div><div id="calc-bags-row" hidden><dt id="calc-bags-label">Целых мешков</dt><dd id="calc-bags"></dd></div><div id="calc-leftover-row" hidden><dt id="calc-leftover-label">Остаток после расходования</dt><dd id="calc-leftover"></dd></div></dl><p id="calc-summary" class="calculator-explanation"></p><p id="calc-bag-note" class="calculator-explanation" hidden></p></div></div>
+      </div>
+      <div id="calc-breakdown" class="calculator-breakdown" hidden>
+        <h3>Какие корма и сколько</h3><p class="calculator-breakdown-help">Названия из выбранной программы производителя. Сверьте маркировку своего корма. Наличие и фасовку уточняйте в магазине.</p>
+        <div id="calc-products" class="calculator-purchases"></div>
+        <details class="calculator-day-details"><summary id="calc-detail-label">Расход по дням</summary><div class="calculator-table-wrap" role="region" aria-label="Таблица суточного расхода" tabindex="0"><table class="calculator-table"><caption id="calc-table-caption">Суточные значения из выбранной программы</caption><thead><tr><th scope="col" id="calc-age-column">Возраст, дней</th><th scope="col">Корм</th><th scope="col">На голову в сутки, г</th><th scope="col">На поголовье в сутки, кг</th></tr></thead><tbody id="calc-day-rows"></tbody></table></div></details>
+      </div>
+      <p class="calculator-note">Дневные таблицы считаются за выбранные дни, недельные за полные недели по 7 дней. Если производитель публикует диапазон суточного расхода, результат тоже показан диапазоном; среднее значение не подставляется. В режиме «Свой расход»: головы × суточный расход × дни. Расчёт без потерь и дополнительного резерва. Перед закупкой проверьте срок годности и условия хранения.</p>
+    </div>
+    <div id="mix-panel" class="calculator-panel" hidden>
+      <div class="calculator-heading"><h2>Партия смеси с БВМК</h2><p>Три опубликованных примера «Мегакорм» для конкретных концентратов. Сначала сверьте номер и название БВМК с вашей упаковкой. Совпадения одного процента недостаточно.</p></div>
+      <div class="calculator-layout">
+        <form id="mix-calculator" class="calculator-form" novalidate>
+          <div class="calculator-fields mix-fields">
+            <label for="mix-recipe">Рецепт производителя<select id="mix-recipe" required aria-describedby="mix-help mix-error"><option value="">Выберите номер БВМК</option>{{CALCULATOR_OPTIONS}}</select><span id="mix-help">Коды в списке описывают примеры производителя; наличие конкретного кода в магазине уточняйте.</span></label>
+            <label for="mix-mass">Масса готовой смеси, кг<input id="mix-mass" type="text" inputmode="decimal" value="100" required autocomplete="off" aria-describedby="mix-mass-help mix-error"><span id="mix-mass-help">Общий вес всех компонентов, включая БВМК.</span></label>
+          </div>
+          <p id="mix-error" class="calculator-error" role="alert" hidden></p>
+          <div class="calculator-actions"><button type="submit" class="button button-primary">Рассчитать замес</button></div>
+        </form>
+        <div class="calculator-output" aria-live="polite" aria-atomic="true"><p class="eyebrow">СОСТАВ ПАРТИИ</p><p id="mix-placeholder" class="calculator-placeholder">Выберите рецепт и укажите итоговую массу смеси.</p><div id="mix-result" hidden><p class="calculator-recipe-name" id="mix-name"></p><dl class="calculator-results"><div><dt>Пшеница <span id="mix-wheat-share"></span></dt><dd id="mix-wheat"></dd></div><div><dt>Ячмень <span id="mix-barley-share"></span></dt><dd id="mix-barley"></dd></div><div><dt>БВМК <span id="mix-bvmk-share"></span></dt><dd id="mix-bvmk"></dd></div><div class="calculator-total-row"><dt>Готовая смесь</dt><dd id="mix-total"></dd></div></dl><p class="calculator-explanation">Расчёт сохраняет доли выбранного рецепта. Он не оценивает питательность вашей партии зерна.</p></div></div>
+      </div>
+      <p class="calculator-note">Масса компонента = масса готовой смеси × доля ÷ 100. <a href="https://megakorm.ru/articles/kak-sostavit-racion-dlya-sviney" target="_blank" rel="noopener noreferrer">Официальная таблица рецептов</a>. <a href="/pamyatki/raschet-smesi-s-bvmk/">Памятка с примером расчёта</a>.</p>
+    </div>
+    <aside class="calculator-official"><div><h2>Источники расчёта</h2><p>Инструмент «Про.Корм» использует опубликованные таблицы и схемы производителей. Это ориентир закупки для конкретной программы. Расход зависит от кросса, пола и условий содержания. Для другого корма используйте его инструкцию или свой учёт.</p>{{CALCULATOR_SOURCES}}</div></aside>
+    <details class="calculator-coverage"><summary>Доступные программы и возрастные границы</summary>{{CALCULATOR_COVERAGE}}<p>Наличие программы здесь не подтверждает конкретную маркировку товара в магазине. Для КРС, коз и овец доступен свой расход. За пределами таблиц автоматическая норма не назначается. Значения комбикорма не применяют к премиксам, БВМК или отдельным компонентам.</p></details>
+  </section>
+  {{CONTACT_SECTION}}
+  <script type="application/json" id="mix-recipes">{{CALCULATOR_RECIPES}}</script>
+  <script type="application/json" id="feed-programs">{{CALCULATOR_FEEDING}}</script>
+</main>

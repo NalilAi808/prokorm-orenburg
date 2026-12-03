@@ -1,0 +1,42 @@
+{
+  "name": "Про.Корм",
+  "city": "Оренбург",
+  "address": "ул. Берёзка, 22",
+  "phone": "+79619142290",
+  "phoneDisplay": "+7 (961) 914-22-90",
+  "mapUrl": "https://yandex.ru/maps/org/megakorm/210358974358/",
+  "origin": "https://prokorm-orenburg.flamy56.chatgpt.site",
+  "indexable": false,
+  "telegramUrl": "https://t.me/orenburgProKorm",
+  "maxUrl": null,
+  "openingHours": [
+    "Mo-Fr 09:00-18:00",
+    "Sa 09:00-17:00"
+  ],
+  "openingHoursDisplay": "Пн–Пт: 09:00–18:00; Сб: 09:00–17:00",
+  "contentUpdated": "2026-10-23",
+  "launchReady": false,
+  "phoneConfirmed": true,
+  "publicAccessConfirmed": false,
+  "description": "Про.Корм в Оренбурге: корма, зерно и товары для домашнего хозяйства и ферм. Официальный дистрибьютор Мегамикс. Самовывоз: ул. Берёзка, 22.",
+  "distributor": {
+    "manufacturer": "Мегамикс",
+    "official": true,
+    "confirmationSource": "owner",
+    "confirmedOn": "2026-10-13",
+    "manufacturerUrl": "https://www.megamix.ru/"
+  },
+  "paymentMethods": [
+    "Наличные",
+    "По QR-коду",
+    "По реквизитам"
+  ],
+  "sellerContacts": {
+    "telegram": null,
+    "max": null
+  },
+  "analytics": {
+    "enabled": false,
+    "counterId": null
+  }
+}

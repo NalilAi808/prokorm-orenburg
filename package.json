@@ -1,0 +1,12 @@
+{
+  "name": "prokorm-orenburg",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node --check src/app.js && node --check src/analytics.js && node --check src/shopping-list.js && node --check src/feed-math.js && node --check src/calculator.js && node --check scripts/build.mjs && python3 scripts/check-site.py && node scripts/check-feed-math.mjs && node scripts/check-manufacturer-math.mjs && node scripts/check-interactions.mjs",
+    "dev": "python3 -m http.server 4317 --bind 127.0.0.1 --directory dist",
+    "pages:prepare": "node scripts/prepare-github-pages.mjs",
+    "pages:check": "python3 scripts/check-github-pages.py"
+  }
+}

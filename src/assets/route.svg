@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="838" height="564" viewBox="0 0 838 564" role="img" aria-labelledby="route-title route-desc">
+  <title id="route-title">Проезд в «Про.Корм», Оренбург, Берёзка, 22</title>
+  <desc id="route-desc">Маршрут по схеме владельца: вверх по улице Терешковой, затем направо на верхний внутренний проезд, вдоль зелёной полосы. Двигайтесь прямо к северной стороне здания 22. Магазин отмечен зелёной меткой. Расположение дорог и зданий перенесено с присланной карты; схема не предназначена для определения разрешённых манёвров.</desc>
+  <defs>
+    <clipPath id="map-bounds"><rect width="838" height="564" rx="4"/></clipPath>
+    <g id="access-roads" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M26 75 49 69 826 68"/>
+      <path d="M121 0 118 86 131 103V194"/>
+      <path d="M43 204 231 195Q241 194 242 182V159Q242 148 255 148H382"/>
+      <path d="M245 72 242 148"/>
+      <path d="M96 201 132 251 286 285"/>
+      <path d="M153 202V239"/>
+      <path d="M308 185H346Q363 185 363 203V326Q363 343 346 343H306Q289 343 289 326V204Q289 185 308 185Z"/>
+      <path d="M388 111 401 156V265"/>
+      <path d="M482 91 531 175Q539 183 551 183H699"/>
+      <path d="M731 93V198L818 202"/>
+      <path d="M773 176 838 112"/>
+      <path d="M41 407 131 398H189Q207 398 207 416V450Q207 469 189 466L127 456H41"/>
+      <path d="M123 403V456L121 476Q120 488 131 501L180 542"/>
+      <path d="M255 511V398Q255 378 275 378H326L395 386Q410 388 410 405V457Q410 474 393 474H343"/>
+      <path d="M341 398V498"/>
+      <path d="M99 512H450"/>
+      <path d="M452 332V541"/>
+      <path d="M452 456H724"/>
+      <path d="M568 345H704L741 332 787 345"/>
+      <path d="M739 281V332"/>
+    </g>
+    <path id="tereshkovoy" d="M31-20 28 196 25 382 23 582" fill="none"/>
+    <path id="main-roads" d="M-20 530Q55 553 132 550H422Q608 550 702 521C755 506 781 416 817 309L868 157" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="arrival-route" d="M38 533 48 80Q48 69 59 69L655 68" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </defs>
+  <g clip-path="url(#map-bounds)">
+    <rect width="838" height="564" fill="#f6f5ef"/>
+    <!-- Green spaces follow the owner's route reference. -->
+    <g fill="#e0e8d5">
+      <path d="M163 11 459 9 490 14 817 13 807 27 164 56Z"/>
+      <path d="M53 88 91 79Q109 77 114 94V190Q87 200 51 191Z"/>
+      <path d="M45 463H77L99 512 154 538H82L40 518Z"/>
+      <path d="M744 528 781 517 782 544H743Z"/>
+      <path d="M807 339 838 303V446L783 439Z"/>
+      <rect x="76" y="419" width="37" height="26" rx="2"/>
+      <path d="M594 553 706 535 694 564H594Z"/>
+    </g>
+    <!-- Shared centrelines keep road edges and intersections aligned. -->
+    <use href="#access-roads" stroke="#e9eae3" stroke-width="10"/>
+    <use href="#access-roads" stroke="#cbd1cd" stroke-width="4.5"/>
+    <!-- Quiet surrounding footprints; the destination is highlighted. -->
+    <g fill="#e4e3dc" stroke="#d7d9d0" stroke-width="1.2" stroke-linejoin="round">
+      <path d="M167 92 223 88V181L165 182Z"/>
+      <path d="M164 202H224V239H165Z"/>
+      <path d="M275 85 385 81V128H278V121H247V91Z"/>
+      <path d="M407 81H447V201H410V117H399V85Z"/>
+      <path d="M456 90H474V145H459Z"/>
+      <path d="M734 95 826 91 822 121 773 168 759 184H735Z"/>
+      <path d="M729 217 811 212 803 242 730 246Z"/>
+      <path d="M578 215 712 202 714 250H617V239H580Z"/>
+      <path d="M562 278 716 278 716 308 562 309Z"/>
+      <path d="M551 409H694V444H549Z"/>
+      <path d="M573 370H647V398H573Z"/>
+      <path d="M708 400H752L740 438H704Z"/>
+      <path d="M469 470 696 467 698 493 469 496Z"/>
+      <path d="M303 202H338V336H304Z"/>
+      <path d="M400 293H440V321H400Z"/>
+      <path d="M394 332H440V363H393Z"/>
+      <path d="M296 400H331V498H295Z"/>
+      <path d="M348 419H399V463H349Z"/>
+      <path d="M345 486H431V499H345Z"/>
+      <path d="M174 416H191V447H174Z"/>
+      <path d="M795 472H830V496H791Z"/>
+    </g>
+    <g fill="#e2e4dd">
+      <rect x="412" y="175" width="27" height="24" rx="1"/>
+      <rect x="462" y="179" width="28" height="19" rx="1"/>
+      <rect x="415" y="228" width="15" height="29" rx="1"/>
+      <rect x="274" y="342" width="12" height="12" rx="1"/>
+      <rect x="366" y="402" width="17" height="11" rx="1"/>
+      <rect x="430" y="377" width="11" height="24" rx="1"/>
+      <rect x="464" y="337" width="12" height="13" rx="1"/>
+      <rect x="547" y="333" width="14" height="24" rx="1"/>
+      <rect x="756" y="277" width="20" height="48" rx="1"/>
+    </g>
+    <path d="M558 78H709V155H559Z" fill="#e0e9db" stroke="#9db29b" stroke-width="1.5"/>
+    <path d="M710 90H727V111H710" fill="#e0e9db" stroke="#9db29b" stroke-width="1.2"/>
+    <use href="#tereshkovoy" stroke="#e4e7df" stroke-width="45"/>
+    <use href="#tereshkovoy" stroke="#bac5bf" stroke-width="37"/>
+    <use href="#tereshkovoy" stroke="#edf0e9" stroke-width="1.3" stroke-dasharray="5 7"/>
+    <use href="#main-roads" stroke="#e4e7df" stroke-width="35"/>
+    <use href="#main-roads" stroke="#bac5bf" stroke-width="27"/>
+    <use href="#main-roads" stroke="#edf0e9" stroke-width="1.3" stroke-dasharray="5 7"/>
+    <!-- North along Tereshkovoy, then right onto the upper access lane. -->
+    <use href="#arrival-route" stroke="#f6f5ef" stroke-width="10"/>
+    <use href="#arrival-route" stroke="#b85231" stroke-width="5.5"/>
+    <path d="m641 57 16 11-16 11" fill="none" stroke="#b85231" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <g font-family="Arial">
+      <text font-family="Arial" x="20" y="351" transform="rotate(-90 20 351)" fill="#475d50" font-size="13" font-weight="700" letter-spacing="1.2">УЛ. ТЕРЕШКОВОЙ</text>
+      <text font-family="Arial" x="806" y="353" transform="rotate(-71 806 353)" text-anchor="middle" fill="#475d50" font-size="12" font-weight="700" letter-spacing="1">УЛ. БЕРЁЗКА</text>
+      <text font-family="Arial" x="407" y="36" text-anchor="middle" fill="#58714e" font-size="12" font-weight="700" letter-spacing="1.3">ПРОЕЗД К «ПРО.КОРМ»</text>
+      <g fill="#7b8578" font-size="12" text-anchor="middle">
+        <text font-family="Arial" x="194" y="137" text-anchor="middle">140</text><text font-family="Arial" x="321" y="309" text-anchor="middle">138/3</text>
+        <text font-family="Arial" x="417" y="353" text-anchor="middle">28/1</text><text font-family="Arial" x="314" y="481" text-anchor="middle">136</text>
+        <text font-family="Arial" x="411" y="496" text-anchor="middle">136/4</text><text font-family="Arial" x="685" y="298" text-anchor="middle">24</text>
+        <text font-family="Arial" x="726" y="424" text-anchor="middle">26А</text><text font-family="Arial" x="538" y="487" text-anchor="middle">26</text>
+        <text font-family="Arial" x="754" y="117" text-anchor="middle">22/3</text>
+      </g>
+      <g fill="#69795f" text-anchor="middle">
+        <text font-family="Arial" x="169" y="437" font-size="12" font-weight="700" text-anchor="middle">АЗС</text>
+        <text font-family="Arial" x="169" y="450" font-size="10" text-anchor="middle">«Башнефть»</text>
+      </g>
+      <text font-family="Arial" x="633" y="111" text-anchor="middle" fill="#005435" font-size="23" font-weight="700">Про.Корм</text>
+      <text font-family="Arial" x="633" y="133" text-anchor="middle" fill="#486340" font-size="13">Берёзка, 22</text>
+    </g>
+    <path d="M683 18c-13 0-24 10-24 23 0 17 24 33 24 33s24-16 24-33c0-13-11-23-24-23Z" fill="#005435" stroke="#f6f5ef" stroke-width="3"/>
+    <circle cx="683" cy="41" r="7" fill="#f6f5ef"/>
+    <circle cx="683" cy="75" r="3.5" fill="#005435" stroke="#f6f5ef" stroke-width="2"/>
+  </g>
+</svg>
