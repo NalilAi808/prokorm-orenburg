@@ -32,7 +32,7 @@
   document.addEventListener('click', (event) => {
     const target = event.target;
     const inquiry = target.closest('[data-inquire]');
-    if (inquiry) { track('product_inquiry', { product_id: inquiry.dataset.inquire }); return; }
+    if (inquiry) track('product_inquiry', { product_id: inquiry.dataset.inquire });
     const animal = target.closest('[data-animal]');
     if (animal) track('animal_select', { animal_id: animal.dataset.animal });
     const heroAnimal = target.closest('[data-animal-select]');

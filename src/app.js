@@ -104,6 +104,7 @@ function showDialog(dialog) { closeMenu(); dialog.showModal(); document.body.cla
 document.querySelector('#catalog-groups')?.addEventListener('click', (event) => {
   const button = event.target.closest('[data-inquire]');
   if (!button) return;
+  if (button.getAttribute('href')?.startsWith('tel:')) return;
   if (typeof productDialog.showModal !== 'function') return;
   event.preventDefault();
   const card = cards.find((item) => item.dataset.product === button.dataset.inquire);
