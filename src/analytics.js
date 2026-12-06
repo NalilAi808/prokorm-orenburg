@@ -35,6 +35,8 @@
     if (inquiry) { track('product_inquiry', { product_id: inquiry.dataset.inquire }); return; }
     const animal = target.closest('[data-animal]');
     if (animal) track('animal_select', { animal_id: animal.dataset.animal });
+    const heroAnimal = target.closest('[data-animal-select]');
+    if (heroAnimal) track('animal_select', { animal_id: heroAnimal.dataset.animalSelect, placement: 'home_hero' });
     if (target.closest('#open-map')) track('map_open');
     const link = target.closest('a');
     if (!link) return;

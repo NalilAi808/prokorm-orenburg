@@ -77,6 +77,12 @@ animal_by_path = {f"dlya-zhivotnyh/{page['slug']}/index.html": page for page in 
 for source in html_files:
     name = str(source.relative_to(DIST))
     doc, html = documents[name], source.read_text()
+    if name == 'index.html':
+        hero_cards = re.findall(r'<a class="species-card[^"]*" href="([^"]+)" data-animal-select="([^"]+)"', html)
+        assert len(hero_cards) == len(animal_pages), 'The first screen must link to every animal group'
+        assert set(hero_cards) == {('/dlya-zhivotnyh/' + page['slug'] + '/', page['animalId']) for page in animal_pages}
+        assert '23 позиции' in html and 'Куры-несушки' in html, 'Layer selection must show the current catalogue'
+        assert '<nav class="species-grid"' in html, 'The animal navigation must be on the first screen'
     route = '/' + name.removesuffix('index.html')
     assert len(doc.h1) == 1 and doc.h1[0].strip(), (name, 'H1')
     assert len(doc.ids) == len(set(doc.ids)), (name, 'Duplicate IDs')

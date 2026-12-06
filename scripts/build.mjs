@@ -106,6 +106,25 @@ function animalSelector() {
 function animalCards() {
   return `<div class="animal-page-grid">${animalPages.map(a => `<a class="animal-page-card" href="${animalPath(a)}"><h2>${esc(a.label)}</h2><p>${esc(a.intro)}</p><span class="card-more">Товары и памятки ${icon('arrow')}</span></a>`).join('')}</div>`;
 }
+function heroAnimalCards() {
+  const summaries = {
+    hens: 'Корма, премиксы, минералы и инвентарь',
+    broilers: 'Корма по этапам выращивания',
+    pigs: 'БВМК, премиксы и компоненты',
+    cattle: 'Зерно и компоненты рациона',
+    goats: 'Зерно и компоненты рациона',
+    sheep: 'Зерно и компоненты рациона',
+    ducks: 'Корма для водоплавающей птицы и зерно',
+    turkeys: 'Комбикорм и инвентарь',
+    quails: 'Комбикорм и инвентарь',
+    rabbits: 'Комбикорма для кроликов'
+  };
+  return animalPages.map((a, index) => {
+    const count = animalProducts(a).length;
+    const countLabel = new Intl.PluralRules('ru-RU').select(count) === 'one' ? 'позиция' : new Intl.PluralRules('ru-RU').select(count) === 'few' ? 'позиции' : 'позиций';
+    return `<a class="species-card${index === 0 ? ' species-card-featured' : ''}" href="${animalPath(a)}" data-animal-select="${esc(a.animalId)}"><span class="species-card-top"><span>ПОДБОРКА</span><span>${count} ${countLabel}</span></span><strong>${esc(a.label)}</strong><span class="species-card-summary">${esc(summaries[a.animalId])}</span><span class="species-card-bottom">Смотреть товары</span><span class="species-card-letter" aria-hidden="true">${esc(a.label[0])}</span></a>`;
+  }).join('');
+}
 function scopedCatalogTools(list) {
   const available = groups.filter(g => list.some(p => p.groupId === g.id));
   return `<div class="catalog-tools"><div class="filters" role="group" aria-label="Категории товаров"><button class="filter is-active" type="button" data-filter="all" aria-pressed="true">Все товары <span>${list.length}</span></button>${available.map(g => `<button class="filter" type="button" data-filter="${g.id}" aria-pressed="false">${esc(g.navLabel || g.name)}</button>`).join('')}</div><label class="search-box">${icon('search')}<span class="sr-only">Найти товар в подборке</span><input id="catalog-search" type="search" placeholder="Название или производитель" autocomplete="off"><button id="search-clear" type="button" aria-label="Очистить поиск" hidden>${icon('close')}</button></label></div><p class="search-result sr-only" role="status" aria-live="polite" id="search-result"></p>`;
@@ -246,6 +265,7 @@ function render(page = null, extra = null) {
     ORIGIN: esc(origin), ROBOTS: site.indexable && !extra?.shopping ? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' : 'noindex, follow',
     SCHEMA: json(extra ? contentSchema(extra) : structuredData(page)), BRAND: brand, FAQ: faqHTML(homeFaq),
     ANIMAL_SELECTOR: animalSelector(),
+    HERO_ANIMAL_CARDS: heroAnimalCards(),
     PAYMENT_METHODS: esc(site.paymentMethods.join(', ')),
     CHANNELS_SECTION: channelsHTML(),
     CHANNEL_LINKS: [['telegram', 'Telegram', site.telegramUrl], ['max', 'MAX', site.maxUrl]].filter(([, , url]) => url).map(([id, label, url]) => `<a href="${esc(url)}" data-channel="${id}" target="_blank" rel="noopener noreferrer">${label}: новости магазина</a>`).join(''),
@@ -264,7 +284,7 @@ function render(page = null, extra = null) {
     BRANDS_SECTION: `<section class="container section" aria-labelledby="brands-title"><div class="section-heading"><div><p class="eyebrow">НАЙДИТЕ ЗНАКОМУЮ МАРКУ</p><h2 id="brands-title">Производители</h2></div><a class="text-link" href="/brands/">Все производители ${icon('arrow')}</a></div>${brandCards()}</section>`,
     GUIDES_SECTION: `<section class="container section home-guides" aria-labelledby="guides-title"><div class="section-heading"><div><p class="eyebrow">ПРОСТО О КОРМАХ И УХОДЕ</p><h2 id="guides-title">Полезные памятки</h2></div><a class="text-link" href="/pamyatki/">Все памятки ${icon('arrow')}</a></div>${guideCards(guides.some((g) => g.featured) ? guides.filter((g) => g.featured).slice(0, 3) : guides.slice(0, 3))}</section>`,
     DISTRIBUTOR_SECTION: site.distributor?.official ? `<section class="distributor-section container" aria-labelledby="distributor-title"><div><p class="eyebrow">ПРОДУКЦИЯ МЕГАМИКС В ОРЕНБУРГЕ</p><h2 id="distributor-title">Официальный дистрибьютор<br><em>«${esc(site.distributor.manufacturer)}».</em></h2><p>БВМК и премиксы для вашего хозяйства. Уточните цену, наличие и нужное количество у официального дистрибьютора.</p></div><div class="distributor-actions"><a class="button button-primary" href="/catalog/bvmk-i-premiksy/">Выбрать добавки ${icon('arrow')}</a><a class="text-link" href="${esc(site.distributor.manufacturerUrl)}" target="_blank" rel="noopener noreferrer">Сайт производителя ${icon('up-right')}</a></div></section>` : '',
-    PRELOAD: page || extra ? '' : '<link rel="preload" as="image" href="/assets/hero.jpg" imagesrcset="/assets/hero-640.jpg 640w, /assets/hero.jpg 1122w" imagesizes="(max-width: 600px) calc(100vw - 40px), (max-width: 1336px) 44vw, 580px" fetchpriority="high">'
+    PRELOAD: ''
   };
   const source = extra ? template.replace(/<main id="main">[\s\S]*?<\/main>/, extra.main) : page ? template.replace(/<main id="main">[\s\S]*?<\/main>/, categoryMain(page)) : template;
   return source.replace(/\{\{([A-Z_]+)\}\}/g, (_, key) => {
