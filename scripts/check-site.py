@@ -68,12 +68,14 @@ expected_paths.update(f"dlya-zhivotnyh/{page['slug']}/index.html" for page in an
 expected_paths.update(f"catalog/{page['slug']}/index.html" for page in pages)
 expected_paths.update(f"brands/{brand['slug']}/index.html" for brand in brands)
 expected_paths.update(f"pamyatki/{guide['slug']}/index.html" for guide in guides)
+expected_paths.update(f"tovary/{product['id']}/index.html" for group in groups for product in group['products'])
 assert set(documents) == expected_paths, 'Missing or unexpected public pages'
 assert len(guides) == 22 and len(brands) == 4 and len(animals) == 10
 catalog_by_id = {p['id']: p for group in groups for p in group['products']}
 guide_by_path = {f"pamyatki/{guide['slug']}/index.html": guide for guide in guides}
 brand_by_path = {f"brands/{brand['slug']}/index.html": brand for brand in brands}
 animal_by_path = {f"dlya-zhivotnyh/{page['slug']}/index.html": page for page in animal_pages}
+product_by_path = {f"tovary/{product_id}/index.html": product for product_id, product in catalog_by_id.items()}
 for source in html_files:
     name = str(source.relative_to(DIST))
     doc, html = documents[name], source.read_text()
@@ -135,6 +137,16 @@ for source in html_files:
         machine = json.loads((DIST / 'data/animals' / (animal['slug'] + '.json')).read_text())
         assert {p['id'] for p in machine['products']} == selected
         assert machine['sections'] == animal['sections']
+        for product_id in selected:
+            assert f'href="/tovary/{product_id}/"' in html, (name, product_id, 'Product card link')
+    if name in product_by_path:
+        product = product_by_path[name]
+        assert product['name'] in html and product['description'] in html, (name, 'Product detail')
+        assert f'data-inquire="{product["id"]}"' in html and 'href="tel:' in html, (name, 'Phone action')
+        assert f'data-shopping-add="{product["id"]}"' in html, (name, 'Shopping list action')
+        assert next(node for node in graph if node['@type'] == 'Product')['sku'] == product['id']
+        machine = json.loads((DIST / 'data/products' / (product['id'] + '.json')).read_text())
+        assert machine['id'] == product['id'] and machine['priceRub'] is None and machine['stockQuantity'] is None
     assert config['telegramUrl'] in html, (name, 'Channel as identity source')
     assert '/shopping-list.js' in doc.refs and '/analytics.js' in doc.refs
     client = json.loads(re.search(r'<script type="application/json" id="store-settings">(.*?)</script>', html, re.S)[1])
@@ -185,7 +197,7 @@ assert [button['data-animal'] for button in documents['index.html'].animal_butto
 for product in products:
     url = urlsplit(product['url'])
     target = url.path.lstrip('/') + 'index.html'
-    assert url.fragment in documents[target].ids, ('Product URL', product['url'])
+    assert not url.fragment and target in documents, ('Product URL', product['url'])
     content = catalog_by_id[product['id']]
     for field in ('description', 'facts', 'checkBeforeBuying', 'animalPurpose', 'animalSelection'):
         assert product[field] == content[field], (product['id'], 'Machine-readable content mismatch', field)

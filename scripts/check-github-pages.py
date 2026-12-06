@@ -33,7 +33,7 @@ class Document(HTMLParser):
 files = {str(f.relative_to(DIST)): f for f in DIST.rglob('*') if f.is_file()}
 documents = {name: Document(f.read_text()) for name, f in files.items() if name.endswith('.html')}
 original_html = {str(f.relative_to(ROOT / 'dist')) for f in (ROOT / 'dist').rglob('*.html')}
-assert set(documents) == original_html and len(documents) == 48
+assert set(documents) == original_html and len(documents) == 99
 assert '.nojekyll' in files
 checked = 0
 
